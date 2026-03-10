@@ -1,0 +1,170 @@
+/* ===== ORIGEN CAFÉ — GLOBAL STYLES ===== */
+:root {
+  --cafe-dark:    #1a0f0a;
+  --cafe-brown:   #3d1f0f;
+  --cafe-mid:     #6b3a2a;
+  --cafe-warm:    #c47d3e;
+  --cafe-gold:    #e8a94d;
+  --cafe-cream:   #f5ede0;
+  --cafe-light:   #fdf8f2;
+  --cafe-white:   #ffffff;
+  --font-display: 'Playfair Display', serif;
+  --font-body:    'DM Sans', sans-serif;
+  --transition:   all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-sm:    0 2px 8px rgba(26,15,10,0.1);
+  --shadow-md:    0 8px 24px rgba(26,15,10,0.15);
+  --shadow-lg:    0 16px 48px rgba(26,15,10,0.2);
+  --radius:       12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cafe-light);
+  color: var(--cafe-dark);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); }
+
+a { text-decoration: none; color: inherit; }
+
+/* ===== BOOTSTRAP OVERRIDES ===== */
+.btn-cafe {
+  background: var(--cafe-warm);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 32px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.btn-cafe:hover {
+  background: var(--cafe-mid);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.btn-cafe-outline {
+  background: transparent;
+  color: var(--cafe-warm);
+  border: 2px solid var(--cafe-warm);
+  border-radius: 50px;
+  padding: 10px 28px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.btn-cafe-outline:hover {
+  background: var(--cafe-warm);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.btn-cafe-dark {
+  background: var(--cafe-dark);
+  color: var(--cafe-gold);
+  border: none;
+  border-radius: 50px;
+  padding: 12px 32px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.btn-cafe-dark:hover {
+  background: var(--cafe-brown);
+  color: var(--cafe-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ===== SECTION TITLES ===== */
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cafe-warm);
+  display: block;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--cafe-dark);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--cafe-mid);
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+/* ===== CARD ===== */
+.cafe-card {
+  background: var(--cafe-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  overflow: hidden;
+}
+.cafe-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ===== BADGE ===== */
+.badge-cafe {
+  background: var(--cafe-gold);
+  color: var(--cafe-dark);
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+
+/* ===== FORM CONTROLS ===== */
+.form-control:focus {
+  border-color: var(--cafe-warm);
+  box-shadow: 0 0 0 3px rgba(196,125,62,0.15);
+}
+.form-label {
+  font-weight: 500;
+  color: var(--cafe-brown);
+  font-size: 0.9rem;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.6s ease forwards; }
+.fade-up-delay-1 { animation: fadeUp 0.6s 0.1s ease both; }
+.fade-up-delay-2 { animation: fadeUp 0.6s 0.2s ease both; }
+.fade-up-delay-3 { animation: fadeUp 0.6s 0.3s ease both; }
+.fade-up-delay-4 { animation: fadeUp 0.6s 0.4s ease both; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cafe-cream); }
+::-webkit-scrollbar-thumb { background: var(--cafe-warm); border-radius: 3px; }
+
+/* ═══ PRODUCTO CARD GLOBAL ═══ */
+.precio-wrapper { display: flex; flex-direction: column; gap: 2px; }
+.precio-before { font-size: 0.8rem; color: #aaa; text-decoration: line-through; line-height: 1; }
+.precio-actual { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: #c47d3e; line-height: 1.1; }
+.btn-agregar { background: linear-gradient(135deg,#c47d3e,#e8a94d); color: #1a0f0a; border: none; border-radius: 50px; padding: 9px 20px; font-size: 0.85rem; font-weight: 800; cursor: pointer; transition: all 0.25s; display: flex; align-items: center; gap: 4px; white-space: nowrap; box-shadow: 0 4px 16px rgba(196,125,62,0.3); }
+.btn-agregar:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(196,125,62,0.5); }
+.btn-agregado { background: linear-gradient(135deg,#16a34a,#22c55e) !important; color: white !important; }

@@ -1,0 +1,147 @@
+<app-navbar />
+
+<section class="carrito-section">
+  <div class="container">
+
+    @if (pedidoRealizado) {
+      <div class="exito-wrap text-center">
+        <div class="exito-circle mb-4">✅</div>
+        <h2 class="section-title">¡Pedido confirmado!</h2>
+        <p class="section-subtitle mx-auto">Tu pedido quedó como <strong>pendiente de pago</strong>. El encargado lo confirmará pronto.</p>
+        <div class="d-flex gap-3 justify-content-center mt-4 flex-wrap">
+          <a routerLink="/dashboard" class="btn-cafe">Ver mis pedidos</a>
+          <a routerLink="/promocion" class="btn-outline-cafe">Seguir comprando</a>
+        </div>
+      </div>
+
+    } @else if ((items$ | async)?.length === 0) {
+      <div class="vacio-wrap text-center">
+        <div class="vacio-icon">☕</div>
+        <h3 class="mb-2">Tu carrito está vacío</h3>
+        <p class="text-muted mb-4">Explora nuestro menú y agrega productos</p>
+        <a routerLink="/promocion" class="btn-cafe">Ver productos</a>
+      </div>
+
+    } @else {
+      <div class="carrito-header mb-4">
+        <h1 class="carrito-title">Tu carrito</h1>
+        @if (tieneVip()) {
+          <div class="vip-aviso">
+            <i class="bi bi-star-fill me-2"></i>
+            <strong>Precios VIP aplicados</strong> — ya tienes el 20% OFF incluido
+          </div>
+        }
+      </div>
+
+      <div class="row g-4 align-items-start">
+
+        <!-- Items -->
+        <div class="col-lg-7">
+          <div class="items-card">
+            @for (item of items$ | async; track item.id) {
+              <div class="carrito-item">
+                <img [src]="item.imagen" [alt]="item.nombre" class="item-img"
+                     onerror="this.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=100&q=60'">
+                <div class="item-info">
+                  <h6 class="item-nombre">{{ item.nombre }}</h6>
+                  @if (item.origen) {
+                    <small class="item-origen"><i class="bi bi-geo-alt-fill me-1"></i>{{ item.origen }}</small>
+                  }
+                  <div class="item-precio-row">
+                    <span class="item-precio-unit">S/ {{ item.precio }} c/u</span>
+                  </div>
+                </div>
+                <div class="item-controls">
+                  <div class="qty-wrap">
+                    <button class="qty-btn" (click)="carrito.actualizarCantidad(item.id, item.cantidad - 1)">
+                      <i class="bi bi-dash"></i>
+                    </button>
+                    <span class="qty-num">{{ item.cantidad }}</span>
+                    <button class="qty-btn" (click)="carrito.actualizarCantidad(item.id, item.cantidad + 1)">
+                      <i class="bi bi-plus"></i>
+                    </button>
+                  </div>
+                  <div class="item-subtotal">S/ {{ item.precio * item.cantidad }}</div>
+                  <button class="btn-quitar" (click)="quitar(item.id)">
+                    <i class="bi bi-trash3"></i>
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+
+          <a routerLink="/promocion" class="seguir-link mt-3 d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Seguir comprando
+          </a>
+        </div>
+
+        <!-- Resumen -->
+        <div class="col-lg-5">
+          <div class="resumen-card sticky-top" style="top: 80px">
+            <h5 class="resumen-titulo">Resumen del pedido</h5>
+
+            <div class="resumen-fila">
+              <span>Subtotal</span>
+              <strong>S/ {{ total }}</strong>
+            </div>
+
+            @if (tieneVip()) {
+              <div class="resumen-fila vip-fila">
+                <span><i class="bi bi-star-fill me-1"></i>Descuento VIP (20%)</span>
+                <strong class="text-warning">Incluido ✓</strong>
+              </div>
+            }
+
+            <div class="resumen-fila">
+              <span>Envío</span>
+              <strong [class.envio-gratis]="envio === 0">
+                {{ envio === 0 ? '¡Gratis! 🎉' : 'S/ ' + envio }}
+              </strong>
+            </div>
+
+            @if (envio > 0) {
+              <div class="envio-progreso-wrap">
+                <div class="d-flex justify-content-between mb-1">
+                  <small class="text-muted">Faltan S/ {{ 30 - total }} para envío gratis</small>
+                  <small class="text-muted">S/ 30</small>
+                </div>
+                <div class="envio-barra">
+                  <div class="envio-relleno" [style.width]="(total/30*100 > 100 ? 100 : total/30*100) + '%'"></div>
+                </div>
+              </div>
+            }
+
+            <div class="resumen-total">
+              <span>Total</span>
+              <span class="total-valor">S/ {{ totalFinal }}</span>
+            </div>
+
+            <button class="btn-confirmar w-100 mb-3" (click)="confirmarPedido()" [disabled]="loading">
+              @if (loading) {
+                <span class="spinner-border spinner-border-sm me-2"></span>Procesando...
+              } @else {
+                <i class="bi bi-bag-check me-2"></i>Confirmar pedido
+              }
+            </button>
+
+            @if (!auth.currentUser) {
+              <div class="login-aviso">
+                <i class="bi bi-info-circle me-2"></i>
+                <a routerLink="/login">Inicia sesión</a> para guardar tu pedido
+              </div>
+            }
+
+            <div class="resumen-garantias">
+              <div class="garantia"><i class="bi bi-shield-check"></i> Pago seguro</div>
+              <div class="garantia"><i class="bi bi-truck"></i> Envío express</div>
+              <div class="garantia"><i class="bi bi-arrow-counterclockwise"></i> Devoluciones</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    }
+  </div>
+</section>
+
+<app-footer />

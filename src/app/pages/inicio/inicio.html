@@ -1,0 +1,442 @@
+<app-navbar />
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-glow"></div>
+
+  <div class="container hero-container">
+    <div class="row align-items-center g-5">
+
+      <!-- Left -->
+      <div class="col-lg-6">
+        <div class="hero-eyebrow fade-up">
+          <span class="eyebrow-dot"></span>
+          Specialty Coffee · Lima, Perú
+        </div>
+        <h1 class="hero-title fade-up-delay-1">
+          El café que<br>
+          <span class="hero-title-em">mereces</span><br>
+          tomar.
+        </h1>
+        <p class="hero-desc fade-up-delay-2">
+          Granos de especialidad trazables, tostados el mismo día de tu pedido.
+          Del productor directo a tu taza — sin intermediarios, sin compromiso.
+        </p>
+
+        <!-- CTA -->
+        <div class="hero-ctas fade-up-delay-3">
+          <a routerLink="/registro" class="btn-hero-primary">
+            Empezar gratis
+            <span class="btn-arrow">→</span>
+          </a>
+          <a routerLink="/promocion" class="btn-hero-ghost">
+            Ver menú
+          </a>
+        </div>
+
+        <!-- Promo badge -->
+        <div class="promo-badge fade-up-delay-4">
+          <div class="promo-badge-inner">
+            <span class="promo-icon">🎁</span>
+            <div>
+              <strong>6 meses gratis</strong> para nuevos usuarios
+              <small>Sin tarjeta de crédito · Cancela cuando quieras</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="hero-stats fade-up-delay-4">
+          <div class="hstat">
+            <span class="hstat-num">12<span class="hstat-plus">+</span></span>
+            <span class="hstat-lbl">Orígenes</span>
+          </div>
+          <div class="hstat-sep"></div>
+          <div class="hstat">
+            <span class="hstat-num">3K<span class="hstat-plus">+</span></span>
+            <span class="hstat-lbl">Clientes</span>
+          </div>
+          <div class="hstat-sep"></div>
+          <div class="hstat">
+            <span class="hstat-num">SCA<span class="hstat-plus"> 85+</span></span>
+            <span class="hstat-lbl">Puntuación</span>
+          </div>
+          <div class="hstat-sep"></div>
+          <div class="hstat">
+            <span class="hstat-num">4.9<span class="hstat-plus">★</span></span>
+            <span class="hstat-lbl">Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right — Visual Stack -->
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="hero-visual">
+          <div class="hero-img-main-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&q=85"
+              alt="Café de especialidad"
+              class="hero-img-main">
+            <div class="hero-img-overlay"></div>
+          </div>
+
+          <!-- Floating card 1 -->
+          <div class="float-card float-card-1">
+            <div class="fc-icon">🌿</div>
+            <div>
+              <strong>100% Orgánico</strong>
+              <small>Certificado RAS</small>
+            </div>
+          </div>
+
+          <!-- Floating card 2 -->
+          <div class="float-card float-card-2">
+            <div class="fc-score">93</div>
+            <div>
+              <strong>SCA Score</strong>
+              <small>Geisha Etíope</small>
+            </div>
+          </div>
+
+          <!-- Floating card 3 — nuevo usuario -->
+          <div class="float-card float-card-3">
+            <div class="fc-gift">🎁</div>
+            <div>
+              <strong>6 meses gratis</strong>
+              <small>Solo nuevos usuarios</small>
+            </div>
+          </div>
+
+          <!-- Roast indicator -->
+          <div class="roast-bar">
+            <span class="roast-label">Tueste</span>
+            <div class="roast-track">
+              <div class="roast-fill"></div>
+              <div class="roast-thumb"></div>
+            </div>
+            <span class="roast-value">Medio</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Wave -->
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,100 L0,100 Z" fill="#fdf8f2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BANNER PROMO 4 MESES GRATIS
+═══════════════════════════════════════════════ -->
+<section class="promo-strip">
+  <div class="container">
+    <div class="promo-strip-inner">
+      <div class="promo-strip-left">
+        <div class="promo-strip-badge">OFERTA ESPECIAL</div>
+        <h2 class="promo-strip-title">
+          ¡6 meses de suscripción <span>completamente gratis</span> para nuevos usuarios!
+        </h2>
+        <p class="promo-strip-sub">
+          Regístrate hoy y recibe café de especialidad en tu puerta durante 6 meses sin pagar nada.
+          Sin tarjeta de crédito. Sin letra pequeña.
+        </p>
+        <div class="promo-strip-perks">
+          <span><i class="bi bi-check-circle-fill"></i> Café fresco semanal</span>
+          <span><i class="bi bi-check-circle-fill"></i> Envío gratis incluido</span>
+          <span><i class="bi bi-check-circle-fill"></i> Cancela cuando quieras</span>
+          <span><i class="bi bi-check-circle-fill"></i> Sin compromiso</span>
+        </div>
+        <a routerLink="/registro" class="btn-promo-strip">
+          Reclamar mis 6 meses gratis
+          <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+      </div>
+      <div class="promo-strip-right d-none d-lg-flex">
+        <div class="promo-months">
+          <div class="month-circle">
+            <span class="month-num">6</span>
+            <span class="month-txt">meses</span>
+            <span class="month-free">GRATIS</span>
+          </div>
+        </div>
+        <div class="promo-strip-items">
+          <div class="strip-item">☕ Café de origen</div>
+          <div class="strip-item">📦 Envío express</div>
+          <div class="strip-item">🎓 Notas de cata</div>
+          <div class="strip-item">🔄 Cambio flexible</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     LOGOS / TRUST BAR
+═══════════════════════════════════════════════ -->
+<section class="trust-bar py-4">
+  <div class="container">
+    <p class="trust-label text-center mb-3">Reconocidos por</p>
+    <div class="trust-logos">
+      <span>SCA Member</span>
+      <span>Cup of Excellence</span>
+      <span>RAS Certified</span>
+      <span>Fair Trade</span>
+      <span>Rainforest Alliance</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CÓMO FUNCIONA
+═══════════════════════════════════════════════ -->
+<section class="como-section py-5">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <span class="section-label">El proceso</span>
+      <h2 class="section-title">De la finca a tu taza<br>en 4 pasos</h2>
+    </div>
+    <div class="row g-4 align-items-start">
+      @for (p of pasos; track p.num) {
+        <div class="col-md-6 col-lg-3">
+          <div class="paso-card">
+            <div class="paso-num">{{ p.num }}</div>
+            <div class="paso-line"></div>
+            <h4 class="paso-titulo">{{ p.titulo }}</h4>
+            <p class="paso-desc">{{ p.desc }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SERVICIOS
+═══════════════════════════════════════════════ -->
+<section class="servicios-section py-5">
+  <div class="container py-4">
+    <div class="row align-items-center g-5 mb-5">
+      <div class="col-lg-5">
+        <span class="section-label">Lo que hacemos</span>
+        <h2 class="section-title">Más que café,<br>una experiencia<br>completa.</h2>
+      </div>
+      <div class="col-lg-7">
+        <p class="section-subtitle">
+          OrigenCafé nació con la obsesión de llevar café de especialidad peruano al mundo.
+          Trabajamos directamente con 18 fincas aliadas en 8 regiones del Perú, pagando
+          precios justos y garantizando trazabilidad total en cada lote.
+        </p>
+      </div>
+    </div>
+    <div class="row g-4">
+      @for (s of servicios; track s.titulo) {
+        <div class="col-md-6 col-lg-3">
+          <div class="servicio-card">
+            <div class="servicio-icon-wrap" [style.background]="s.color + '18'">
+              <i class="bi {{ s.icono }}" [style.color]="s.color"></i>
+            </div>
+            <h4 class="servicio-titulo">{{ s.titulo }}</h4>
+            <p class="servicio-desc">{{ s.desc }}</p>
+            <a routerLink="/acerca" class="servicio-link">
+              Saber más <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     ORÍGENES MAP VISUAL
+═══════════════════════════════════════════════ -->
+<section class="origenes-section py-5">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <span class="section-label">Trazabilidad total</span>
+      <h2 class="section-title">Nuestros orígenes</h2>
+      <p class="section-subtitle mx-auto">
+        Cada bolsa tiene el código del lote, la finca, el productor y la fecha de tueste.
+      </p>
+    </div>
+    <div class="origenes-grid">
+      @for (o of origenes; track o.region) {
+        <div class="origen-card">
+          <div class="origen-flag">{{ o.flag }}</div>
+          <div class="origen-info">
+            <strong class="origen-region">{{ o.region }}</strong>
+            <span class="origen-pais">{{ o.pais }}</span>
+            <span class="origen-nota">{{ o.nota }}</span>
+          </div>
+          <a routerLink="/promocion" class="origen-btn">Ver →</a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SPLIT SECTION — FOTO + COPY
+═══════════════════════════════════════════════ -->
+<section class="split-section">
+  <div class="split-img">
+    <img src="https://i.ibb.co/L7WW8Sn/Chat-GPT-Image-10-mar-2026-12-10-26-p-m.png" alt="Proceso de tueste">
+    <div class="split-img-overlay"></div>
+    <div class="split-img-caption">
+    </div>
+  </div>
+  <div class="split-content">
+    <span class="section-label">Nuestra promesa</span>
+    <h2 class="split-title">
+      "Cada lote que<br>sello, lo cataría<br>frente a ti."
+    </h2>
+    <p class="split-text">
+      No somos una tienda de café. Somos un equipo de fanáticos que cree que
+      el mejor café del mundo crece en Perú — y queremos que el mundo lo sepa.
+    </p>
+    <div class="split-metrics">
+      <div class="split-metric">
+        <span class="sm-num">18</span>
+        <span class="sm-lbl">Fincas aliadas</span>
+      </div>
+      <div class="split-metric">
+        <span class="sm-num">8</span>
+        <span class="sm-lbl">Regiones del Perú</span>
+      </div>
+      <div class="split-metric">
+        <span class="sm-num">+30%</span>
+        <span class="sm-lbl">Sobre precio de mercado</span>
+      </div>
+    </div>
+    <a routerLink="/acerca" class="btn-cafe mt-4 d-inline-block">Conocer nuestra historia</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TESTIMONIOS
+═══════════════════════════════════════════════ -->
+<section class="testimonios-section py-5">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <span class="section-label">Lo que dicen</span>
+      <h2 class="section-title">Miles ya cambiaron<br>su café</h2>
+    </div>
+    <div class="row g-4">
+      @for (t of testimonios; track t.nombre) {
+        <div class="col-md-6 col-lg-3">
+          <div class="testi-card">
+            <div class="testi-stars mb-3">
+              @for (s of [1,2,3,4,5]; track s) {
+                <i class="bi bi-star-fill"></i>
+              }
+            </div>
+            <p class="testi-texto">"{{ t.texto }}"</p>
+            <div class="testi-autor">
+              <div class="testi-avatar">{{ t.avatar }}</div>
+              <div>
+                <strong class="testi-nombre">{{ t.nombre }}</strong>
+                <small class="testi-cargo">{{ t.cargo }}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CTA FINAL — 4 MESES GRATIS
+═══════════════════════════════════════════════ -->
+<section class="cta-final">
+  <div class="cta-final-grain"></div>
+  <div class="container text-center py-5">
+    <div class="cta-final-badge mb-4">🎁 Oferta por tiempo limitado</div>
+    <h2 class="cta-final-title">
+      Empieza con <span>6 meses gratis.</span><br>
+      Sin riesgos. Sin trampa.
+    </h2>
+    <p class="cta-final-sub mx-auto">
+      Únete hoy y recibe café de especialidad en tu puerta durante 4 meses completamente gratis.
+      Después, solo S/ 49/mes. Cancela cuando quieras.
+    </p>
+    <div class="cta-final-btns">
+      <a routerLink="/registro" class="btn-cta-main">
+        Reclamar 6 meses gratis
+        <span class="btn-arrow">→</span>
+      </a>
+      <a routerLink="/promocion" class="btn-cta-sec">Ver los cafés primero</a>
+    </div>
+    <p class="cta-final-fine">Sin tarjeta de crédito · Sin compromiso · Cancela cuando quieras</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer class="footer-section">
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-3">
+          <img src="https://i.ibb.co/6cXSX6Nc/Chat-GPT-Image-9-mar-2026-05-48-22-p-m.png" alt="Origen Café Logo"
+            class="footer-logo">
+        </div>
+        <p class="footer-desc">Café de especialidad peruano. Desde la finca a tu taza, con amor y precisión.</p>
+        <div class="footer-socials mt-3">
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-tiktok"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6 class="footer-heading">Navegar</h6>
+        <ul class="footer-links">
+          <li><a routerLink="/">Inicio</a></li>
+          <li><a routerLink="/acerca">Acerca</a></li>
+          <li><a routerLink="/promocion">Menú</a></li>
+          <li><a routerLink="/ubicacion">Ubicación</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6 class="footer-heading">Cuenta</h6>
+        <ul class="footer-links">
+          <li><a routerLink="/login">Iniciar sesión</a></li>
+          <li><a routerLink="/registro">Registrarse</a></li>
+          <li><a routerLink="/dashboard">Dashboard</a></li>
+          <li><a routerLink="/carrito">Carrito</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-heading">Newsletter</h6>
+        <p class="footer-desc mb-3">Recibe noticias de nuevos lotes y ofertas exclusivas.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="tu@email.com" class="footer-input">
+          <button class="footer-newsletter-btn">→</button>
+        </div>
+        <ul class="footer-links mt-3">
+          <li><i class="bi bi-envelope me-2"></i>hola&#64;origencafe.pe</li>
+          <li><i class="bi bi-phone me-2"></i>+51 999 888 777</li>
+          <li><i class="bi bi-geo-alt me-2"></i>Miraflores, Lima</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider mt-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center footer-bottom">
+      <span class="footer-copy">© 2026 OrigenCafé. Todos los derechos reservados - Jean Avalos.</span>
+      <div class="footer-legal">
+        <a routerLink="/terminos">Términos y Condiciones</a>
+        <a href="#">Privacidad</a>
+      </div>
+    </div>
+  </div>
+</footer>

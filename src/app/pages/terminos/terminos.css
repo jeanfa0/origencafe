@@ -1,0 +1,15 @@
+.page-header { background: linear-gradient(180deg, #f5ede0 0%, #fdf8f2 100%); padding: 60px 0 40px; }
+.page-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem,5vw,3rem); font-weight: 900; color: #1a0f0a; }
+.page-subtitle { color: #6b3a2a; font-size: 1rem; max-width: 500px; }
+.terminos-section { background: #fdf8f2; }
+.terminos-card { border: 1px solid rgba(196,125,62,0.15); }
+.terminos-alert { background: linear-gradient(135deg, rgba(232,169,77,0.15), rgba(196,125,62,0.1)); border: 1px solid rgba(232,169,77,0.3); border-radius: 12px; padding: 16px 20px; color: #3d1f0f; font-size: 0.95rem; display: flex; align-items: center; }
+.terminos-alert i { color: #e8a94d; font-size: 1.2rem; }
+.termino-bloque { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid #f0e6d8; }
+.termino-bloque:last-of-type { border-bottom: none; }
+.termino-titulo { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #1a0f0a; margin-bottom: 12px; }
+.termino-bloque p { color: #3d1f0f; font-size: 0.95rem; line-height: 1.8; margin: 0; }
+.termino-lista { color: #3d1f0f; font-size: 0.95rem; line-height: 1.8; padding-left: 20px; margin: 10px 0 0; }
+.termino-lista li { margin-bottom: 6px; }
+.btn-cafe-outline-terminos { color: #c47d3e; border: 2px solid #c47d3e; border-radius: 50px; padding: 12px 28px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all 0.25s; display: inline-block; }
+.btn-cafe-outline-terminos:hover { background: #c47d3e; color: white; }

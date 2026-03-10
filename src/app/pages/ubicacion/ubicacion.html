@@ -1,0 +1,196 @@
+<app-navbar />
+
+<!-- HERO -->
+<section class="ubic-hero">
+  <div class="ubic-hero-grain"></div>
+  <div class="container text-center py-5">
+    <span class="section-label">Visítanos</span>
+    <h1 class="ubic-hero-title">Estamos en<br>Miraflores, Lima.</h1>
+    <p class="ubic-hero-sub mx-auto">
+      Ven a probar tu café en persona o pide delivery. Cubrimos Lima entera
+      y enviamos a todo el Perú.
+    </p>
+    <div class="ubic-hero-estado">
+      @if (estaAbiertoAhora()) {
+        <span class="estado-abierto"><span class="estado-dot"></span> Abierto ahora</span>
+      } @else {
+        <span class="estado-cerrado"><span class="estado-dot cerrado"></span> Cerrado ahora</span>
+      }
+      <span class="estado-sep">·</span>
+      <span class="estado-dir"><i class="bi bi-geo-alt-fill me-1"></i>Av. Larco 1234, Miraflores</span>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA + INFO -->
+<section class="ubic-main py-5">
+  <div class="container py-3">
+    <div class="row g-4 align-items-start">
+
+      <!-- Mapa -->
+      <div class="col-lg-8">
+        <div class="mapa-card">
+          <iframe
+            width="100%"
+            height="480"
+            style="border:0; display:block"
+            loading="lazy"
+            allowfullscreen
+            src="https://www.google.com/maps?q=Miraflores,Lima,Peru&output=embed">
+          </iframe>
+        </div>
+        <!-- Botones de acción rápida -->
+        <div class="mapa-acciones mt-3">
+          <a href="https://maps.google.com/?q=Miraflores,Lima,Peru" target="_blank" class="accion-btn">
+            <i class="bi bi-map-fill"></i> Abrir en Google Maps
+          </a>
+          <a href="https://waze.com/ul?ll=-12.1211,-77.0283&navigate=yes" target="_blank" class="accion-btn">
+            <i class="bi bi-signpost-fill"></i> Abrir en Waze
+          </a>
+          <a href="tel:+51999888777" class="accion-btn accion-btn-call">
+            <i class="bi bi-telephone-fill"></i> Llamar ahora
+          </a>
+        </div>
+      </div>
+
+      <!-- Info lateral -->
+      <div class="col-lg-4">
+
+        <!-- Dirección -->
+        <div class="info-card mb-3">
+          <div class="info-card-header">
+            <i class="bi bi-geo-alt-fill"></i> Dirección
+          </div>
+          <div class="info-card-body">
+            <p class="info-dir">Av. Larco 1234<br>Miraflores, Lima 15074<br>Perú</p>
+            <div class="info-referencia">
+              <i class="bi bi-info-circle me-2"></i>
+              Frente al Parque Kennedy, al lado del BCP
+            </div>
+          </div>
+        </div>
+
+        <!-- Horarios -->
+        <div class="info-card mb-3">
+          <div class="info-card-header">
+            <i class="bi bi-clock-fill"></i> Horarios de atención
+          </div>
+          <div class="info-card-body">
+            @for (h of horarios; track h.dia) {
+              <div class="horario-row">
+                <span class="horario-dia">{{ h.dia }}</span>
+                <strong class="horario-hora">{{ h.hora }}</strong>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Contacto -->
+        <div class="info-card">
+          <div class="info-card-header">
+            <i class="bi bi-chat-fill"></i> Contacto directo
+          </div>
+          <div class="info-card-body">
+            <a href="tel:+51999888777" class="contacto-link">
+              <div class="contacto-icono"><i class="bi bi-telephone-fill"></i></div>
+              <div><strong>+51 999 888 777</strong><small>Llamadas y WhatsApp</small></div>
+            </a>
+            <a href="mailto:hola@origencafe.pe" class="contacto-link">
+              <div class="contacto-icono"><i class="bi bi-envelope-fill"></i></div>
+              <div><strong>hola&#64;origencafe.pe</strong><small>Respondemos en 24h</small></div>
+            </a>
+            <a href="https://instagram.com/origencafe" target="_blank" class="contacto-link">
+              <div class="contacto-icono insta"><i class="bi bi-instagram"></i></div>
+              <div><strong>&#64;origencafe</strong><small>DMs abiertos</small></div>
+            </a>
+            <a href="https://wa.me/51999888777" target="_blank" class="contacto-link">
+              <div class="contacto-icono wapp"><i class="bi bi-whatsapp"></i></div>
+              <div><strong>WhatsApp</strong><small>Respuesta inmediata</small></div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO LLEGAR -->
+<section class="transporte-section py-5">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-label">Cómo llegar</span>
+      <h2 class="section-title">Fácil acceso desde<br>cualquier punto de Lima</h2>
+    </div>
+    <div class="row g-4">
+      @for (t of transportes; track t.tipo) {
+        <div class="col-md-6 col-lg-3">
+          <div class="transporte-card cafe-card p-4 text-center">
+            <div class="transporte-icono">{{ t.icono }}</div>
+            <h5 class="transporte-tipo">{{ t.tipo }}</h5>
+            <p class="transporte-desc">{{ t.desc }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ZONAS DE DELIVERY -->
+<section class="delivery-section py-5">
+  <div class="container py-3">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <span class="section-label">Delivery express</span>
+        <h2 class="section-title">Llevamos tu café<br>donde estés.</h2>
+        <p class="delivery-desc">
+          Tostamos tu pedido el mismo día y lo enviamos en moto directo a tu puerta.
+          En Lima, llega fresco en menos de 2 horas. Para el resto del Perú,
+          usamos courier especializado con control de temperatura.
+        </p>
+        <div class="delivery-highlights">
+          <div class="dl-item"><i class="bi bi-check-circle-fill"></i> Envío gratis desde S/ 30 en zonas cercanas</div>
+          <div class="dl-item"><i class="bi bi-check-circle-fill"></i> Sellado al vacío para máxima frescura</div>
+          <div class="dl-item"><i class="bi bi-check-circle-fill"></i> Tracking en tiempo real por WhatsApp</div>
+          <div class="dl-item"><i class="bi bi-check-circle-fill"></i> Entrega en todo el Perú en 48-72 horas</div>
+        </div>
+        <a routerLink="/promocion" class="btn-delivery mt-4 d-inline-flex align-items-center gap-2">
+          <i class="bi bi-bag-fill"></i> Pedir ahora
+        </a>
+      </div>
+      <div class="col-lg-7">
+        <div class="cobertura-tabla">
+          <div class="cobertura-header">
+            <span>Zona</span>
+            <span>Tiempo estimado</span>
+            <span>Costo</span>
+          </div>
+          @for (z of cobertura; track z.zona) {
+            <div class="cobertura-row" [class.cobertura-highlight]="z.precio.includes('Gratis')">
+              <span class="zona-nombre">{{ z.zona }}</span>
+              <span class="zona-tiempo"><i class="bi bi-clock me-1"></i>{{ z.tiempo }}</span>
+              <span class="zona-precio" [class.gratis]="z.precio.includes('Gratis')">{{ z.precio }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="ubic-cta">
+  <div class="ubic-cta-grain"></div>
+  <div class="container text-center py-5">
+    <h2 class="cta-title">¿Prefieres que llegue<br>a tu puerta?</h2>
+    <p class="cta-sub mx-auto">Haz tu pedido online y lo tostamos hoy para ti.</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
+      <a routerLink="/promocion" class="btn-cta-ubic">Ver productos</a>
+      <a href="https://wa.me/51999888777" target="_blank" class="btn-cta-ghost-ubic">
+        <i class="bi bi-whatsapp me-2"></i>Escribir por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<app-footer />

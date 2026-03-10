@@ -1,0 +1,139 @@
+<app-navbar />
+
+<section class="auth-section">
+  <div class="container">
+    <div class="row justify-content-center align-items-center min-vh-85">
+      <div class="col-md-6 col-lg-5">
+        <div class="auth-card cafe-card p-4 p-md-5">
+
+          <!-- Header -->
+          <div class="text-center mb-4">
+            <div class="auth-logo mb-3">☕</div>
+            <h1 class="auth-title">Crear cuenta</h1>
+            <p class="auth-subtitle">Únete a la comunidad OrigenCafé</p>
+          </div>
+
+          <!-- Error -->
+          @if (error) {
+            <div class="alert-error mb-3">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ error }}
+            </div>
+          }
+
+          <!-- Botón Google -->
+          <button class="btn-google w-100 mb-3" (click)="registroGoogle()" [disabled]="loadingGoogle || loading">
+            @if (loadingGoogle) {
+              <span class="spinner-border spinner-border-sm me-2"></span>Conectando...
+            } @else {
+              <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20" height="20" alt="Google" class="me-2">
+              Registrarse con Google
+            }
+          </button>
+
+          <!-- Divider -->
+          <div class="divider-or mb-3">
+            <span>o crea una cuenta nueva</span>
+          </div>
+
+          <!-- Formulario -->
+          <form [formGroup]="form" (ngSubmit)="onSubmit()">
+            <!-- Nombre -->
+            <div class="mb-3">
+              <label class="form-label">Nombre completo</label>
+              <div class="input-wrapper">
+                <i class="bi bi-person input-icon"></i>
+                <input type="text" class="form-control auth-input"
+                       formControlName="nombre" placeholder="Tu nombre">
+              </div>
+              @if (nombre.touched && nombre.hasError('required')) {
+                <small class="text-danger">El nombre es requerido</small>
+              }
+              @if (nombre.touched && nombre.hasError('minlength')) {
+                <small class="text-danger">Mínimo 2 caracteres</small>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label class="form-label">Correo electrónico</label>
+              <div class="input-wrapper">
+                <i class="bi bi-envelope input-icon"></i>
+                <input type="email" class="form-control auth-input"
+                       formControlName="email" placeholder="tu@email.com">
+              </div>
+              @if (email.touched && email.hasError('required')) {
+                <small class="text-danger">El correo es requerido</small>
+              }
+              @if (email.touched && email.hasError('email')) {
+                <small class="text-danger">Ingresa un correo válido</small>
+              }
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label class="form-label">Contraseña</label>
+              <div class="input-wrapper">
+                <i class="bi bi-lock input-icon"></i>
+                <input [type]="showPass ? 'text' : 'password'"
+                       class="form-control auth-input"
+                       formControlName="password" placeholder="Mín. 6 caracteres">
+                <button type="button" class="toggle-pass" (click)="showPass = !showPass">
+                  <i class="bi" [class.bi-eye]="!showPass" [class.bi-eye-slash]="showPass"></i>
+                </button>
+              </div>
+              @if (password.touched && password.hasError('minlength')) {
+                <small class="text-danger">Mínimo 6 caracteres</small>
+              }
+            </div>
+
+            <!-- Confirmar -->
+            <div class="mb-3">
+              <label class="form-label">Confirmar contraseña</label>
+              <div class="input-wrapper">
+                <i class="bi bi-lock-fill input-icon"></i>
+                <input [type]="showPass ? 'text' : 'password'"
+                       class="form-control auth-input"
+                       formControlName="confirmar" placeholder="Repite tu contraseña">
+              </div>
+              @if (confirmar.touched && form.hasError('mismatch')) {
+                <small class="text-danger">Las contraseñas no coinciden</small>
+              }
+            </div>
+
+            <!-- Términos -->
+            <div class="mb-4">
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input check-cafe"
+                       formControlName="terminos" id="terminos">
+                <label class="form-check-label" for="terminos" style="font-size:0.88rem; color:#6b3a2a">
+                  Acepto los <a href="#" class="auth-link">términos y condiciones</a>
+                </label>
+              </div>
+              @if (terminos.touched && terminos.invalid) {
+                <small class="text-danger">Debes aceptar los términos</small>
+              }
+            </div>
+
+            <button type="submit" class="btn-cafe w-100 py-3" [disabled]="loading || loadingGoogle">
+              @if (loading) {
+                <span class="spinner-border spinner-border-sm me-2"></span>Creando cuenta...
+              } @else {
+                <i class="bi bi-person-plus me-2"></i>Crear cuenta
+              }
+            </button>
+          </form>
+
+          <div class="text-center mt-4">
+            <p class="auth-link-text">
+              ¿Ya tienes cuenta?
+              <a routerLink="/login" class="auth-link">Inicia sesión</a>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-footer />

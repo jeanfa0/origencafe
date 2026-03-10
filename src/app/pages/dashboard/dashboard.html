@@ -1,0 +1,1024 @@
+<app-navbar />
+
+<div class="dashboard-wrap">
+  <div class="container py-4">
+    @if (user$ | async; as user) {
+
+      <!-- ══════════════════════════════════════
+           HEADER COMPARTIDO
+      ══════════════════════════════════════ -->
+      <div class="dash-header mb-4">
+        <div class="dash-header-left">
+          <div class="dash-avatar-wrap">
+            @if (perfil?.foto) {
+              <img [src]="perfil!.foto" class="dash-avatar-img" alt="foto">
+            } @else {
+              <div class="dash-avatar-initials">{{ (user.displayName || 'U')[0].toUpperCase() }}</div>
+            }
+            @if (vipActivo && !esAdmin) {
+              <span class="dash-avatar-vip">⭐</span>
+            }
+          </div>
+          <div>
+            <div class="dash-greeting">
+              @if (esAdmin)        { ⚙️ Panel Administrador }
+              @else if (vipActivo) { ⭐ Miembro VIP OrigenCafé }
+              @else                { 👤 Mi Panel }
+            </div>
+            <h1 class="dash-title">
+              Hola, {{ (user.displayName || 'Usuario').split(' ')[0] }}
+              @if (esAdmin)        { <span class="badge-admin">ADMIN</span> }
+              @else if (vipActivo) { <span class="badge-vip">⭐ VIP</span> }
+            </h1>
+            <p class="dash-sub">{{ user.email }}</p>
+          </div>
+        </div>
+        <div class="dash-header-right">
+          @if (!esAdmin && !vipActivo) {
+            <a routerLink="/promocion" class="btn-upgrade">
+              <i class="bi bi-lightning-charge-fill me-1"></i>Hazte VIP
+            </a>
+          }
+          <button class="btn-logout" (click)="logout()">
+            <i class="bi bi-box-arrow-right me-1"></i>Salir
+          </button>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════
+           VISTA: ADMIN
+      ══════════════════════════════════════ -->
+      @if (esAdmin) {
+
+        <!-- Stats Admin -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3">
+            <div class="stat-card" style="--sc:196,125,62">
+              <div class="stat-icon-wrap"><i class="bi bi-bag-fill"></i></div>
+              <div class="stat-val">{{ todosPedidos.length }}</div>
+              <div class="stat-lb">Total pedidos</div>
+              <div class="stat-trend">{{ pedidosPendientes.length }} pendientes</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card" style="--sc:202,138,4">
+              <div class="stat-icon-wrap" style="background:rgba(202,138,4,0.1)"><i class="bi bi-hourglass-split" style="color:rgb(202,138,4)"></i></div>
+              <div class="stat-val" style="color:rgb(202,138,4)">{{ pedidosPendientes.length }}</div>
+              <div class="stat-lb">Pendientes</div>
+              <div class="stat-trend" style="color:#854d0e">Por confirmar</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card" style="--sc:22,163,74">
+              <div class="stat-icon-wrap" style="background:rgba(22,163,74,0.1)"><i class="bi bi-graph-up-arrow" style="color:#16a34a"></i></div>
+              <div class="stat-val" style="color:#16a34a">S/ {{ totalIngresos }}</div>
+              <div class="stat-lb">Ingresos pagados</div>
+              <div class="stat-trend" style="color:#166534">Confirmados</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card" style="--sc:232,169,77">
+              <div class="stat-icon-wrap" style="background:rgba(232,169,77,0.12)"><i class="bi bi-star-fill" style="color:#e8a94d"></i></div>
+              <div class="stat-val" style="color:#e8a94d">{{ usuariosVip }}</div>
+              <div class="stat-lb">Usuarios VIP</div>
+              <div class="stat-trend" style="color:#92400e">de {{ todosUsuarios.length }} totales</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs Admin -->
+        <div class="tabs-bar mb-4">
+          <button class="tab-btn" [class.active]="tabAdmin==='pedidos'" (click)="tabAdmin='pedidos'">
+            <i class="bi bi-bag"></i> Pedidos
+            @if (pedidosPendientes.length > 0) { <span class="tab-dot">{{ pedidosPendientes.length }}</span> }
+          </button>
+          <button class="tab-btn" [class.active]="tabAdmin==='productos'" (click)="tabAdmin='productos'">
+            <i class="bi bi-box-seam"></i> Productos
+          </button>
+          <button class="tab-btn" [class.active]="tabAdmin==='usuarios'" (click)="tabAdmin='usuarios'">
+            <i class="bi bi-people-fill"></i> Usuarios
+            <span class="tab-dot tab-dot-blue">{{ todosUsuarios.length }}</span>
+          </button>
+          <button class="tab-btn" [class.active]="tabAdmin==='leads'" (click)="tabAdmin='leads'">
+            <i class="bi bi-person-lines-fill"></i> Leads
+            @if (leadsNuevos > 0) { <span class="tab-dot tab-dot-green">{{ leadsNuevos }}</span> }
+          </button>
+        </div>
+
+        <!-- TAB PEDIDOS ADMIN -->
+        @if (tabAdmin === 'pedidos') {
+          <div class="dash-card">
+            <div class="dash-card-top">
+              <h4 class="dc-title"><i class="bi bi-bag-fill me-2 text-cafe"></i>Todos los pedidos</h4>
+              <span class="dc-sub">{{ todosPedidos.length }} en total · {{ pedidosPendientes.length }} pendientes</span>
+            </div>
+            @if (todosPedidos.length === 0) {
+              <div class="empty-state"><div class="es-icon">📦</div><p>No hay pedidos aún</p></div>
+            } @else {
+              <div class="table-responsive">
+                <table class="dash-table">
+                  <thead><tr>
+                    <th>Usuario</th><th>Productos</th><th>Total</th><th>Fecha</th><th>Estado</th><th>Acción</th>
+                  </tr></thead>
+                  <tbody>
+                    @for (p of todosPedidos; track p.id) {
+                      <tr>
+                        <td>
+                          <div class="user-cell">
+                            <div class="uc-av">{{ (p.nombreUsuario||'U')[0] }}</div>
+                            <div>
+                              <div class="uc-name">{{ p.nombreUsuario }}</div>
+                              <div class="uc-email">{{ p.emailUsuario }}</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          @for (it of p.items; track it.id) {
+                            <span class="item-pill">{{ it.nombre }} ×{{ it.cantidad }}</span>
+                          }
+                        </td>
+                        <td>
+                          <strong class="precio-cell">S/ {{ p.totalConDescuento ?? p.total }}</strong>
+                          @if (p.vipAplicado) { <div class="vip-mini">⭐ VIP</div> }
+                        </td>
+                        <td><span class="fecha-cell">{{ p.creadoEn | slice:0:10 }}</span></td>
+                        <td>
+                          <span class="etag" [class.et-pend]="p.estado==='pendiente'" [class.et-pag]="p.estado==='pagado'" [class.et-can]="p.estado==='cancelado'">
+                            {{ p.estado }}
+                          </span>
+                        </td>
+                        <td>
+                          @if (p.estado === 'pendiente') {
+                            <div class="d-flex gap-1">
+                              <button class="ab ab-ok" (click)="marcarPagado(p.id!)"><i class="bi bi-check-lg"></i> Pagado</button>
+                              <button class="ab ab-del" (click)="cancelarPedido(p.id!)"><i class="bi bi-x-lg"></i></button>
+                            </div>
+                          } @else { <span class="text-muted small">—</span> }
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- TAB PRODUCTOS ADMIN -->
+        @if (tabAdmin === 'productos') {
+          <div class="dash-card">
+            <div class="dash-card-top">
+              <h4 class="dc-title"><i class="bi bi-box-seam-fill me-2 text-cafe"></i>Catálogo</h4>
+              <button class="btn-cafe" (click)="abrirFormProducto()"><i class="bi bi-plus-lg me-1"></i>Agregar producto</button>
+            </div>
+            @if (productos.length === 0) {
+              <div class="empty-state"><div class="es-icon">📦</div><p>Sin productos aún</p></div>
+            } @else {
+              <div class="row g-3 p-3">
+                @for (p of productos; track p.id) {
+                  <div class="col-md-6 col-lg-4">
+                    <div class="prod-card" [class.prod-inactivo]="!p.disponible">
+                      <img [src]="p.imagen" [alt]="p.nombre" class="prod-img"
+                           onerror="this.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=200&q=60'">
+                      <div class="prod-body">
+                        <div class="d-flex justify-content-between mb-1">
+                          <span class="prod-cat">{{ p.categoria }}</span>
+                          <span class="prod-status" [class.prod-status-off]="!p.disponible">{{ p.disponible ? 'Activo' : 'Inactivo' }}</span>
+                        </div>
+                        <div class="prod-nombre">{{ p.nombre }}</div>
+                        <div class="prod-precio">S/ {{ p.precio }}</div>
+                        <div class="prod-btns mt-2">
+                          <button class="pb pb-edit" (click)="abrirFormProducto(p)"><i class="bi bi-pencil"></i> Editar</button>
+                          <button class="pb pb-eye" (click)="toggleDisponible(p)">
+                            <i class="bi" [class.bi-eye]="!p.disponible" [class.bi-eye-slash]="p.disponible"></i>
+                          </button>
+                          <button class="pb pb-del" (click)="eliminarProducto(p.id!)"><i class="bi bi-trash3"></i></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+
+        <!-- TAB USUARIOS ADMIN -->
+        @if (tabAdmin === 'usuarios') {
+          <div class="dash-card">
+            <div class="dash-card-top">
+              <h4 class="dc-title"><i class="bi bi-people-fill me-2 text-cafe"></i>Usuarios registrados</h4>
+              <div class="dc-stats-mini">
+                <span class="dsm-item"><i class="bi bi-person-check"></i> {{ todosUsuarios.length }} totales</span>
+                <span class="dsm-item dsm-vip"><i class="bi bi-star-fill"></i> {{ usuariosVip }} VIP</span>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="dash-table">
+                <thead><tr><th>Usuario</th><th>Proveedor</th><th>Registro</th><th>VIP</th><th>Expira</th><th>Acción</th></tr></thead>
+                <tbody>
+                  @for (u of todosUsuarios; track u.uid) {
+                    <tr>
+                      <td>
+                        <div class="user-cell">
+                          <div class="uc-av">{{ (u.nombre||'U')[0] }}</div>
+                          <div><div class="uc-name">{{ u.nombre }}</div><div class="uc-email">{{ u.email }}</div></div>
+                        </div>
+                      </td>
+                      <td><span class="prov-tag">{{ u.proveedor }}</span></td>
+                      <td><span class="fecha-cell">{{ u.fechaRegistro }}</span></td>
+                      <td>
+                        @if (u.vip) { <span class="etag et-pag">⭐ VIP</span> }
+                        @else { <span class="etag et-can">Sin VIP</span> }
+                      </td>
+                      <td><span class="fecha-cell">{{ u.vipExpira || '—' }}</span></td>
+                      <td>
+                        @if (u.rol !== 'admin') {
+                          <button class="ab" [class.ab-ok]="!u.vip" [class.ab-del]="u.vip" (click)="toggleVip(u)">
+                            {{ u.vip ? 'Quitar VIP' : 'Dar VIP' }}
+                          </button>
+                        } @else { <span class="badge-admin">ADMIN</span> }
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        }
+
+        <!-- TAB LEADS ADMIN -->
+        @if (tabAdmin === 'leads') {
+          <div class="dash-card">
+            <div class="dash-card-top">
+              <h4 class="dc-title"><i class="bi bi-person-lines-fill me-2 text-cafe"></i>Leads / Contactos</h4>
+              <span class="dc-sub">{{ todosLeads.length }} total · <span style="color:#16a34a;font-weight:700">{{ leadsNuevos }} nuevos</span></span>
+            </div>
+            @if (todosLeads.length === 0) {
+              <div class="empty-state">
+                <div class="es-icon">📬</div>
+                <p>Sin leads aún. Aparecerán cuando alguien llene el formulario en Promociones.</p>
+              </div>
+            } @else {
+              <div class="leads-grid p-3">
+                @for (l of todosLeads; track l.id) {
+                  <div class="lead-card" [class.lead-nuevo]="l.estado==='nuevo'">
+                    <div class="lead-top">
+                      <div class="lead-av">{{ (l.nombre||'L')[0] }}</div>
+                      <div class="lead-info">
+                        <strong>{{ l.nombre }}</strong>
+                        <a [href]="'mailto:'+l.email" class="lead-email">{{ l.email }}</a>
+                      </div>
+                      @if (l.estado==='nuevo') { <span class="lead-badge-new">Nuevo</span> }
+                      @else { <span class="lead-badge-done">Contactado</span> }
+                    </div>
+                    @if (l.mensaje) { <p class="lead-msg">"{{ l.mensaje }}"</p> }
+                    <div class="lead-foot">
+                      <small class="fecha-cell"><i class="bi bi-clock me-1"></i>{{ l.fecha | slice:0:10 }}</small>
+                      <div class="d-flex gap-2">
+                        <a [href]="'mailto:'+l.email" class="lead-btn lead-btn-mail"><i class="bi bi-envelope-fill"></i> Email</a>
+                        <a href="https://wa.me/" target="_blank" class="lead-btn lead-btn-wa"><i class="bi bi-whatsapp"></i> WA</a>
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+      }
+
+      <!-- ══════════════════════════════════════
+           VISTA: USUARIO VIP
+      ══════════════════════════════════════ -->
+      @if (!esAdmin && vipActivo) {
+
+        <!-- Stats VIP -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3">
+            <div class="stat-card" style="--sc:196,125,62">
+              <div class="stat-icon-wrap"><i class="bi bi-bag-fill"></i></div>
+              <div class="stat-val">{{ misPedidos.length }}</div>
+              <div class="stat-lb">Mis pedidos</div>
+              <div class="stat-trend">{{ pedidosPagados }} completados</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card" style="--sc:232,169,77">
+              <div class="stat-icon-wrap" style="background:rgba(232,169,77,0.12)"><i class="bi bi-star-fill" style="color:#e8a94d"></i></div>
+              <div class="stat-val" style="color:#e8a94d">{{ diasRestantesVip }}</div>
+              <div class="stat-lb">Días VIP restantes</div>
+              <div class="stat-trend" style="color:#92400e">de 180 días gratis</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card" style="--sc:22,163,74">
+              <div class="stat-icon-wrap" style="background:rgba(22,163,74,0.1)"><i class="bi bi-piggy-bank-fill" style="color:#16a34a"></i></div>
+              <div class="stat-val" style="color:#16a34a">S/ {{ ahorroTotal }}</div>
+              <div class="stat-lb">Ahorro acumulado</div>
+              <div class="stat-trend" style="color:#166534">con descuento VIP</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <!-- ✅ Uso nivelCatador.colorRgb en vez de regex -->
+            <div class="stat-card" [style]="'--sc:' + nivelCatador.colorRgb">
+              <div class="stat-icon-wrap" [style.background]="nivelCatador.colorBg"><span style="font-size:1.1rem">{{ nivelCatador.icono }}</span></div>
+              <div class="stat-val" [style.color]="nivelCatador.color">{{ nivelCatador.nivel }}</div>
+              <div class="stat-lb">Nivel de Catador</div>
+              <div class="stat-trend">{{ pedidosPagados }} pedidos pagados</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs VIP -->
+        <div class="tabs-bar mb-4">
+          <button class="tab-btn" [class.active]="tabUsuario==='pedidos'" (click)="tabUsuario='pedidos'">
+            <i class="bi bi-bag"></i> Mis Pedidos
+            @if (misPedidosPendientes.length > 0) { <span class="tab-dot">{{ misPedidosPendientes.length }}</span> }
+          </button>
+          <button class="tab-btn vip-tab" [class.active]="tabUsuario==='vip'" (click)="tabUsuario='vip'">
+            <i class="bi bi-star-fill"></i> Mi VIP
+          </button>
+          <button class="tab-btn" [class.active]="tabUsuario==='perfil'" (click)="tabUsuario='perfil'">
+            <i class="bi bi-person-circle"></i> Mi Perfil
+          </button>
+        </div>
+
+        <!-- VIP: TAB PEDIDOS -->
+        @if (tabUsuario === 'pedidos') {
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <div class="dash-card">
+                <div class="dash-card-top">
+                  <h4 class="dc-title">Historial de pedidos</h4>
+                  <div class="filtros-wrap">
+                    @for (f of ['todos','pendiente','pagado','cancelado']; track f) {
+                      <button class="filtro-btn" [class.active]="filtroEstado === f" (click)="filtroEstado = $any(f)">
+                        {{ f | titlecase }}
+                      </button>
+                    }
+                  </div>
+                </div>
+                @if (pedidosFiltrados.length === 0) {
+                  <div class="empty-state">
+                    <div class="es-icon">☕</div>
+                    <p>No hay pedidos en este filtro</p>
+                    <a routerLink="/promocion" class="btn-cafe mt-3 d-inline-block">Ver productos →</a>
+                  </div>
+                } @else {
+                  <div class="p-3">
+                    @for (p of pedidosFiltrados; track p.id) {
+                      <div class="pedido-card" [class.pc-pend]="p.estado==='pendiente'" [class.pc-pag]="p.estado==='pagado'" [class.pc-can]="p.estado==='cancelado'">
+                        <div class="pc-header" (click)="togglePedido(p.id!)">
+                          <div class="pc-left">
+                            <span class="etag" [class.et-pend]="p.estado==='pendiente'" [class.et-pag]="p.estado==='pagado'" [class.et-can]="p.estado==='cancelado'">
+                              @if (p.estado==='pendiente') { ⏳ }
+                              @if (p.estado==='pagado')    { ✅ }
+                              @if (p.estado==='cancelado') { ❌ }
+                              {{ p.estado | titlecase }}
+                            </span>
+                            <span class="fecha-cell ms-2">{{ p.creadoEn | slice:0:10 }}</span>
+                          </div>
+                          <div class="pc-right">
+                            <strong class="precio-cell">S/ {{ p.totalConDescuento ?? p.total }}</strong>
+                            @if (p.vipAplicado) { <span class="vip-mini ms-1">⭐</span> }
+                            <i class="bi ms-2" [class.bi-chevron-down]="pedidoExpandido !== p.id" [class.bi-chevron-up]="pedidoExpandido === p.id"></i>
+                          </div>
+                        </div>
+                        <div class="pc-items">
+                          @for (it of p.items; track it.id) {
+                            <span class="item-pill">{{ it.nombre }} ×{{ it.cantidad }}</span>
+                          }
+                        </div>
+                        @if (pedidoExpandido === p.id) {
+                          <div class="pc-detalle">
+                            <div class="pc-detalle-titulo">Detalle del pedido</div>
+                            @for (it of p.items; track it.id) {
+                              <div class="pc-det-row">
+                                <span>{{ it.nombre }} × {{ it.cantidad }}</span>
+                                <span>S/ {{ it.precio * it.cantidad }}</span>
+                              </div>
+                            }
+                            <div class="pc-det-row pc-det-total">
+                              <span>Total pagado</span>
+                              <strong>S/ {{ p.totalConDescuento ?? p.total }}</strong>
+                            </div>
+                            @if (p.vipAplicado) {
+                              <div class="pc-vip-nota"><i class="bi bi-star-fill me-1"></i>Precio VIP aplicado — ahorraste S/ {{ p.total - (p.totalConDescuento ?? p.total) }}</div>
+                            }
+                            @if (p.estado === 'pendiente') {
+                              <div class="seguimiento-wrap mt-3">
+                                <div class="seg-titulo">🔍 Seguimiento de tu grano</div>
+                                <div class="seg-steps">
+                                  @for (etapa of seguimientoEtapas; track etapa.nombre; let i = $index) {
+                                    <div class="seg-step" [class.seg-done]="i < seguimientoEtapaActual" [class.seg-active]="i === seguimientoEtapaActual">
+                                      <div class="seg-dot">{{ etapa.icono }}</div>
+                                      <span>{{ etapa.nombre }}</span>
+                                    </div>
+                                  }
+                                </div>
+                              </div>
+                            }
+                          </div>
+                        }
+                        <div class="pc-footer">
+                          @if (p.estado === 'pendiente') {
+                            <div class="alerta-pago"><i class="bi bi-info-circle me-1"></i>Pendiente de confirmación</div>
+                          } @else { <div></div> }
+                          <button class="btn-repetir" (click)="repetirPedido(p)">
+                            <i class="bi bi-arrow-repeat me-1"></i>Repetir pedido
+                          </button>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Sidebar nivel + ahorro -->
+            <div class="col-lg-4">
+              <div class="dash-card mb-3">
+                <div class="dash-card-top"><h4 class="dc-title">🏅 Nivel de Catador</h4></div>
+                <div class="p-4">
+                  <div class="nivel-card" [style.background]="nivelCatador.colorBg">
+                    <div class="nivel-icon">{{ nivelCatador.icono }}</div>
+                    <div>
+                      <div class="nivel-nombre" [style.color]="nivelCatador.color">{{ nivelCatador.nivel }}</div>
+                      <small class="text-muted">{{ pedidosPagados }} pedidos completados</small>
+                    </div>
+                  </div>
+                  @if (nivelCatador.siguiente) {
+                    <div class="nivel-progreso-wrap mt-3">
+                      <div class="d-flex justify-content-between mb-1">
+                        <small class="text-muted">Hacia {{ nivelCatador.siguiente }}</small>
+                        <small style="font-weight:700;color:#c47d3e">{{ nivelCatador.progreso | number:'1.0-0' }}%</small>
+                      </div>
+                      <div class="nivel-barra">
+                        <div class="nivel-relleno" [style.width]="nivelCatador.progreso + '%'"></div>
+                      </div>
+                      <small class="text-muted mt-1 d-block">{{ nivelCatador.pedidosNecesarios }} pedido(s) más para subir</small>
+                    </div>
+                  } @else {
+                    <div class="nivel-max mt-3">🎉 ¡Nivel máximo alcanzado!</div>
+                  }
+                </div>
+              </div>
+              <div class="dash-card">
+                <div class="dash-card-top"><h4 class="dc-title">💰 Mi ahorro VIP</h4></div>
+                <div class="p-4 text-center">
+                  <div class="ahorro-total">S/ {{ ahorroTotal }}</div>
+                  <div class="ahorro-sub mb-1">ahorrado con tu descuento VIP</div>
+                  <div class="ahorro-sub mb-3">Total gastado: <strong style="color:#c47d3e">S/ {{ totalGastado }}</strong></div>
+                  <a routerLink="/promocion" class="btn-cafe d-block">Seguir ahorrando →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- VIP: TAB MI VIP -->
+        @if (tabUsuario === 'vip') {
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <div class="vip-premium-card mb-4">
+                <div class="vpc-grain"></div>
+                <div class="vpc-content">
+                  <div class="vpc-left">
+                    <div class="vpc-sello-wrap">
+                      <div class="vpc-sello">⭐ SOCIO ORIGEN</div>
+                      <div class="vpc-member-num">Miembro VIP OrigenCafé</div>
+                    </div>
+                  </div>
+                  <div class="vpc-right">
+                    <h3 class="vpc-title">Plan VIP Activo</h3>
+                    <div class="vpc-expira">Expira el {{ perfil?.vipExpira }}</div>
+                    <div class="vpc-dias">
+                      <div class="vpc-dias-num">{{ diasRestantesVip }}</div>
+                      <div class="vpc-dias-lbl">días restantes</div>
+                    </div>
+                    <div class="vpc-dias-barra-wrap">
+                      <div class="vpc-dias-barra">
+                        <div class="vpc-dias-relleno" [style.width]="progresoVip + '%'"></div>
+                      </div>
+                      <small style="color:rgba(245,237,224,0.4);font-size:0.72rem">{{ progresoVip }}% del período activo</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-card mb-4">
+                <div class="dash-card-top"><h4 class="dc-title">✨ Tus beneficios activos</h4></div>
+                <div class="p-4">
+                  <div class="beneficios-grid">
+                    <div class="beneficio-item"><div class="ben-icon">🏷️</div><div><strong>20% OFF</strong><p>En todos los productos del catálogo</p></div></div>
+                    <div class="beneficio-item"><div class="ben-icon">🚚</div><div><strong>Envío prioritario</strong><p>Despacho antes que pedidos normales</p></div></div>
+                    <div class="beneficio-item"><div class="ben-icon">☕</div><div><strong>Lotes exclusivos</strong><p>Acceso a cafés de edición limitada</p></div></div>
+                    <div class="beneficio-item"><div class="ben-icon">👨‍🍳</div><div><strong>Soporte Barista Pro</strong><p>WhatsApp directo con nuestro equipo</p></div></div>
+                    <div class="beneficio-item"><div class="ben-icon">📋</div><div><strong>Notas de cata</strong><p>Acceso anticipado a nuevos lotes</p></div></div>
+                    <div class="beneficio-item"><div class="ben-icon">🔔</div><div><strong>Alertas exclusivas</strong><p>Primero en enterarte de nuevos granos</p></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-card">
+                <div class="dash-card-top">
+                  <h4 class="dc-title">☕ Cafés de Edición Limitada</h4>
+                  <span class="dc-sub vip-excl">Solo para VIP</span>
+                </div>
+                <div class="row g-3 p-3">
+                  @for (l of lotesVip; track l.nombre; let i = $index) {
+                    <div class="col-md-4">
+                      <div class="lote-card">
+                        <div class="lote-img-wrap">
+                          <img [src]="l.imagen" [alt]="l.nombre" class="lote-img">
+                          <div class="lote-sca-badge">SCA {{ l.sca }}</div>
+                          <div class="lote-stock-badge">{{ l.stock }} bolsas</div>
+                        </div>
+                        <div class="lote-body">
+                          <div class="lote-nombre">{{ l.nombre }}</div>
+                          <div class="lote-origen"><i class="bi bi-geo-alt-fill me-1"></i>{{ l.origen }}</div>
+                          <div class="lote-footer">
+                            <strong class="lote-precio">S/ {{ l.precio }}</strong>
+                            <button class="btn-lote" (click)="carrito.agregar({id: 9000 + i, nombre: l.nombre, precio: l.precio, imagen: l.imagen})">
+                              <i class="bi bi-bag-plus me-1"></i>Agregar
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="dash-card mb-3">
+                <div class="dash-card-top"><h4 class="dc-title">💰 Panel de Ahorro</h4></div>
+                <div class="p-4">
+                  <div class="ahorro-total mb-1">S/ {{ ahorroTotal }}</div>
+                  <div class="ahorro-sub mb-4">ahorro total acumulado</div>
+                  @if (misPedidos.length === 0) {
+                    <p class="text-muted" style="font-size:0.85rem;text-align:center">Tus ahorros aparecerán aquí cuando hagas pedidos VIP.</p>
+                  } @else {
+                    <div class="ahorro-historial">
+                      @for (p of misPedidos; track p.id) {
+                        @if (p.vipAplicado && p.estado === 'pagado') {
+                          <div class="ahorro-row">
+                            <div>
+                              <div style="font-size:0.82rem;font-weight:600;color:#1a0f0a">{{ p.creadoEn | slice:0:10 }}</div>
+                              <div style="font-size:0.75rem;color:#6b3a2a">{{ p.items.length }} producto(s)</div>
+                            </div>
+                            <span class="ahorro-badge">-S/ {{ p.total - (p.totalConDescuento ?? p.total) }}</span>
+                          </div>
+                        }
+                      }
+                    </div>
+                  }
+                </div>
+              </div>
+              <div class="soporte-card">
+                <div class="soporte-icon">👨‍🍳</div>
+                <strong>Soporte Barista Pro</strong>
+                <p>¿Dudas sobre molienda, métodos de extracción o maridaje? Escríbenos directamente.</p>
+                <a href="https://wa.me/51999888777?text=Hola! Soy VIP de OrigenCafé y necesito ayuda" target="_blank" class="btn-soporte">
+                  <i class="bi bi-whatsapp me-1"></i>Chat prioritario
+                </a>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- VIP: TAB PERFIL -->
+        @if (tabUsuario === 'perfil') {
+          <div class="row g-4 justify-content-center">
+            <div class="col-lg-7">
+              <div class="dash-card">
+                <div class="dash-card-top">
+                  <h4 class="dc-title">Mi cuenta</h4>
+                  @if (!editandoPerfil) {
+                    <button class="ab ab-edit" (click)="editandoPerfil=true"><i class="bi bi-pencil me-1"></i>Editar</button>
+                  }
+                </div>
+                <div class="p-4">
+                  @if (perfilGuardado) {
+                    <div class="alert-success-custom mb-3"><i class="bi bi-check-circle-fill me-2"></i>¡Perfil actualizado!</div>
+                  }
+                  <div class="perfil-avatar-wrap mb-4">
+                    @if (perfil?.foto) {
+                      <img [src]="perfil!.foto" class="perfil-avatar-img" alt="foto">
+                    } @else {
+                      <div class="perfil-avatar-initials">{{ (perfil?.nombre || 'U')[0].toUpperCase() }}</div>
+                    }
+                    <div>
+                      <div class="perfil-nombre">{{ perfil?.nombre }}</div>
+                      <div class="perfil-email">{{ perfil?.email }}</div>
+                      <span class="badge-vip mt-1 d-inline-block">⭐ VIP Activo</span>
+                    </div>
+                  </div>
+                  @if (!editandoPerfil) {
+                    <div class="info-row"><span>Nombre</span><strong>{{ perfil?.nombre }}</strong></div>
+                    <div class="info-row"><span>Email</span><strong>{{ perfil?.email }}</strong></div>
+                    <div class="info-row"><span>Registro</span><strong>{{ perfil?.fechaRegistro }}</strong></div>
+                    <div class="info-row"><span>Proveedor</span><strong>{{ perfil?.proveedor }}</strong></div>
+                    <div class="info-row"><span>VIP expira</span><strong style="color:#c47d3e">{{ perfil?.vipExpira || '—' }}</strong></div>
+                    <div class="info-row"><span>Nivel</span><strong [style.color]="nivelCatador.color">{{ nivelCatador.icono }} {{ nivelCatador.nivel }}</strong></div>
+                  } @else {
+                    <div class="mb-3">
+                      <label class="form-label">Nombre</label>
+                      <input type="text" class="form-control" [(ngModel)]="nombreEdit" placeholder="Tu nombre">
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">URL de foto de perfil</label>
+                      <input type="url" class="form-control" [(ngModel)]="fotoEdit" placeholder="https://...">
+                      <small class="text-muted">Pega la URL de una imagen tuya</small>
+                    </div>
+                    <div class="d-flex gap-3 mt-4">
+                      <button class="btn-cafe flex-fill" (click)="guardarPerfil()" [disabled]="guardandoPerfil">
+                        @if (guardandoPerfil) { <span class="spinner-border spinner-border-sm me-2"></span> }
+                        <i class="bi bi-save me-1"></i>Guardar cambios
+                      </button>
+                      <button class="btn-cafe-outline-dark" (click)="editandoPerfil=false">Cancelar</button>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      }
+
+      <!-- ══════════════════════════════════════
+           VISTA: USUARIO NORMAL (sin VIP)
+      ══════════════════════════════════════ -->
+      @if (!esAdmin && !vipActivo) {
+
+        <!-- Stats Usuario Normal -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3">
+            <div class="stat-card" style="--sc:196,125,62">
+              <div class="stat-icon-wrap"><i class="bi bi-bag-fill"></i></div>
+              <div class="stat-val">{{ misPedidos.length }}</div>
+              <div class="stat-lb">Mis pedidos</div>
+              <div class="stat-trend">{{ pedidosPagados }} completados</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card" style="--sc:202,138,4">
+              <div class="stat-icon-wrap" style="background:rgba(202,138,4,0.1)"><i class="bi bi-hourglass-split" style="color:#ca8a04"></i></div>
+              <div class="stat-val" style="color:#ca8a04">{{ misPedidosPendientes.length }}</div>
+              <div class="stat-lb">Pendientes</div>
+              <div class="stat-trend" style="color:#854d0e">Por confirmar</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <!-- ✅ Uso nivelCatador.colorRgb en vez de regex -->
+            <div class="stat-card" [style]="'--sc:' + nivelCatador.colorRgb">
+              <div class="stat-icon-wrap" [style.background]="nivelCatador.colorBg"><span style="font-size:1.1rem">{{ nivelCatador.icono }}</span></div>
+              <div class="stat-val" [style.color]="nivelCatador.color">{{ nivelCatador.nivel }}</div>
+              <div class="stat-lb">Nivel Catador</div>
+              <div class="stat-trend">{{ pedidosPagados }} pedidos</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card" style="--sc:139,92,246">
+              <div class="stat-icon-wrap" style="background:rgba(139,92,246,0.1)"><i class="bi bi-lightning-charge-fill" style="color:#8b5cf6"></i></div>
+              <div class="stat-val" style="color:#8b5cf6">20% OFF</div>
+              <div class="stat-lb">Con VIP activas</div>
+              <div class="stat-trend" style="color:#6d28d9">6 meses gratis</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner VIP -->
+        <div class="vip-cta-banner mb-4">
+          <div class="vcb-deco"></div>
+          <div class="vcb-content">
+            <div class="vcb-left">
+              <div class="vcb-emoji">⭐</div>
+              <div>
+                <h3 class="vcb-title">¡Activa tu VIP y ahorra 20% desde hoy!</h3>
+                <p class="vcb-desc">Los primeros <strong>6 meses son completamente gratis</strong>. Sin tarjeta, sin compromiso.</p>
+                <div class="vcb-perks">
+                  <span>🏷️ 20% OFF</span>
+                  <span>🚚 Envío prioritario</span>
+                  <span>☕ Lotes exclusivos</span>
+                  <span>👨‍🍳 Soporte barista</span>
+                </div>
+              </div>
+            </div>
+            <div class="vcb-right">
+              <a routerLink="/promocion" class="vcb-btn">
+                Obtener VIP gratis
+                <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+              <small>Sin tarjeta de crédito</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs Usuario Normal -->
+        <div class="tabs-bar mb-4">
+          <button class="tab-btn" [class.active]="tabUsuario==='pedidos'" (click)="tabUsuario='pedidos'">
+            <i class="bi bi-bag"></i> Mis Pedidos
+            @if (misPedidosPendientes.length > 0) { <span class="tab-dot">{{ misPedidosPendientes.length }}</span> }
+          </button>
+          <button class="tab-btn" [class.active]="tabUsuario==='vip'" (click)="tabUsuario='vip'">
+            <i class="bi bi-star"></i> Hacerse VIP
+          </button>
+          <button class="tab-btn" [class.active]="tabUsuario==='perfil'" (click)="tabUsuario='perfil'">
+            <i class="bi bi-person-circle"></i> Mi Perfil
+          </button>
+        </div>
+
+        <!-- NORMAL: TAB PEDIDOS -->
+        @if (tabUsuario === 'pedidos') {
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <div class="dash-card">
+                <div class="dash-card-top">
+                  <h4 class="dc-title">Historial de pedidos</h4>
+                  <div class="filtros-wrap">
+                    @for (f of ['todos','pendiente','pagado','cancelado']; track f) {
+                      <button class="filtro-btn" [class.active]="filtroEstado === f" (click)="filtroEstado = $any(f)">
+                        {{ f | titlecase }}
+                      </button>
+                    }
+                  </div>
+                </div>
+                @if (pedidosFiltrados.length === 0) {
+                  <div class="empty-state">
+                    <div class="es-icon">☕</div>
+                    <p>No hay pedidos aún</p>
+                    <a routerLink="/promocion" class="btn-cafe mt-3 d-inline-block">Ver productos →</a>
+                  </div>
+                } @else {
+                  <div class="p-3">
+                    @for (p of pedidosFiltrados; track p.id) {
+                      <div class="pedido-card" [class.pc-pend]="p.estado==='pendiente'" [class.pc-pag]="p.estado==='pagado'" [class.pc-can]="p.estado==='cancelado'">
+                        <div class="pc-header" (click)="togglePedido(p.id!)">
+                          <div class="pc-left">
+                            <span class="etag" [class.et-pend]="p.estado==='pendiente'" [class.et-pag]="p.estado==='pagado'" [class.et-can]="p.estado==='cancelado'">
+                              @if (p.estado==='pendiente') { ⏳ }
+                              @if (p.estado==='pagado')    { ✅ }
+                              @if (p.estado==='cancelado') { ❌ }
+                              {{ p.estado | titlecase }}
+                            </span>
+                            <span class="fecha-cell ms-2">{{ p.creadoEn | slice:0:10 }}</span>
+                          </div>
+                          <div class="pc-right">
+                            <strong class="precio-cell">S/ {{ p.totalConDescuento ?? p.total }}</strong>
+                            <i class="bi ms-2" [class.bi-chevron-down]="pedidoExpandido !== p.id" [class.bi-chevron-up]="pedidoExpandido === p.id"></i>
+                          </div>
+                        </div>
+                        <div class="pc-items">
+                          @for (it of p.items; track it.id) {
+                            <span class="item-pill">{{ it.nombre }} ×{{ it.cantidad }}</span>
+                          }
+                        </div>
+                        @if (pedidoExpandido === p.id) {
+                          <div class="pc-detalle">
+                            <div class="pc-detalle-titulo">Detalle del pedido</div>
+                            @for (it of p.items; track it.id) {
+                              <div class="pc-det-row">
+                                <span>{{ it.nombre }} × {{ it.cantidad }}</span>
+                                <span>S/ {{ it.precio * it.cantidad }}</span>
+                              </div>
+                            }
+                            <div class="pc-det-row pc-det-total">
+                              <span>Total pagado</span>
+                              <strong>S/ {{ p.totalConDescuento ?? p.total }}</strong>
+                            </div>
+                            <div class="pc-vip-upsell">
+                              <i class="bi bi-star-fill me-1"></i>
+                              Con VIP este pedido hubiera costado <strong>S/ {{ (p.total * 0.8) | number:'1.0-0' }}</strong>
+                              — ahorrarías S/ {{ (p.total * 0.2) | number:'1.0-0' }}
+                            </div>
+                          </div>
+                        }
+                        <div class="pc-footer">
+                          @if (p.estado === 'pendiente') {
+                            <div class="alerta-pago"><i class="bi bi-info-circle me-1"></i>Pendiente de confirmación</div>
+                          } @else { <div></div> }
+                          <button class="btn-repetir" (click)="repetirPedido(p)">
+                            <i class="bi bi-arrow-repeat me-1"></i>Repetir pedido
+                          </button>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="dash-card mb-3">
+                <div class="dash-card-top"><h4 class="dc-title">🏅 Nivel de Catador</h4></div>
+                <div class="p-4">
+                  <div class="nivel-card" [style.background]="nivelCatador.colorBg">
+                    <div class="nivel-icon">{{ nivelCatador.icono }}</div>
+                    <div>
+                      <div class="nivel-nombre" [style.color]="nivelCatador.color">{{ nivelCatador.nivel }}</div>
+                      <small class="text-muted">{{ pedidosPagados }} pedidos completados</small>
+                    </div>
+                  </div>
+                  @if (nivelCatador.siguiente) {
+                    <div class="nivel-progreso-wrap mt-3">
+                      <div class="d-flex justify-content-between mb-1">
+                        <small class="text-muted">Hacia {{ nivelCatador.siguiente }}</small>
+                        <small style="font-weight:700;color:#c47d3e">{{ nivelCatador.progreso | number:'1.0-0' }}%</small>
+                      </div>
+                      <div class="nivel-barra">
+                        <div class="nivel-relleno" [style.width]="nivelCatador.progreso + '%'"></div>
+                      </div>
+                      <small class="text-muted mt-1 d-block">{{ nivelCatador.pedidosNecesarios }} pedido(s) más para subir</small>
+                    </div>
+                  } @else {
+                    <div class="nivel-max mt-3">🎉 ¡Nivel máximo!</div>
+                  }
+                </div>
+              </div>
+              <div class="mini-vip-promo">
+                <div class="mvp-top"><span class="mvp-icon">⭐</span><strong>¿Ya eres VIP?</strong></div>
+                <p>Accede a lotes exclusivos, 20% OFF y soporte barista directo.</p>
+                <a routerLink="/promocion" class="mvp-btn">Ver beneficios VIP →</a>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- NORMAL: TAB HACERSE VIP -->
+        @if (tabUsuario === 'vip') {
+          <div class="novip-page">
+            <div class="novip-hero">
+              <div class="novip-hero-content">
+                <div class="novip-badge">⭐ OrigenCafé VIP</div>
+                <h2 class="novip-title">Desbloquea la experiencia completa</h2>
+                <p class="novip-desc">Únete a los miembros VIP y empieza a ahorrar desde tu primer pedido. Los primeros 6 meses son totalmente gratis.</p>
+              </div>
+            </div>
+            <div class="novip-features">
+              <div class="novip-feat"><div class="nf-icon">🏷️</div><div class="nf-title">20% de descuento</div><div class="nf-desc">En todos los productos del catálogo, siempre.</div></div>
+              <div class="novip-feat"><div class="nf-icon">🚚</div><div class="nf-title">Envío prioritario</div><div class="nf-desc">Tu pedido se despacha antes que el resto.</div></div>
+              <div class="novip-feat"><div class="nf-icon">☕</div><div class="nf-title">Lotes exclusivos</div><div class="nf-desc">Acceso a cafés de edición limitada únicos.</div></div>
+              <div class="novip-feat"><div class="nf-icon">👨‍🍳</div><div class="nf-title">Soporte Barista Pro</div><div class="nf-desc">WhatsApp directo con nuestros especialistas.</div></div>
+              <div class="novip-feat"><div class="nf-icon">🏅</div><div class="nf-title">Nivel de Catador</div><div class="nf-desc">Desbloquea rangos y beneficios exclusivos.</div></div>
+              <div class="novip-feat"><div class="nf-icon">🎁</div><div class="nf-title">6 meses gratis</div><div class="nf-desc">Sin tarjeta de crédito, sin compromiso.</div></div>
+            </div>
+            <div class="novip-cta">
+              <a routerLink="/promocion" class="btn-cafe btn-lg-cafe">
+                <i class="bi bi-lightning-charge-fill me-2"></i>Activar mi VIP gratis
+              </a>
+              <small>Ya más de 50 miembros disfrutan sus beneficios</small>
+            </div>
+            <div class="dash-card mt-4">
+              <div class="dash-card-top">
+                <h4 class="dc-title">☕ Cafés de Edición Limitada</h4>
+                <span class="dc-sub vip-excl">🔒 Solo para VIP</span>
+              </div>
+              <div class="lotes-bloqueados p-3">
+                @for (l of lotesVip; track l.nombre) {
+                  <div class="lote-preview-bloq">
+                    <img [src]="l.imagen" [alt]="l.nombre" class="lote-prev-img">
+                    <div class="lote-bloq-overlay">
+                      <i class="bi bi-lock-fill"></i>
+                      <span>VIP exclusivo</span>
+                    </div>
+                  </div>
+                }
+                <div class="lotes-bloq-cta">
+                  <p>Activa tu VIP para acceder a estos y más lotes exclusivos</p>
+                  <a routerLink="/promocion" class="btn-cafe">Desbloquear acceso →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- NORMAL: TAB PERFIL -->
+        @if (tabUsuario === 'perfil') {
+          <div class="row g-4 justify-content-center">
+            <div class="col-lg-7">
+              <div class="dash-card">
+                <div class="dash-card-top">
+                  <h4 class="dc-title">Mi cuenta</h4>
+                  @if (!editandoPerfil) {
+                    <button class="ab ab-edit" (click)="editandoPerfil=true"><i class="bi bi-pencil me-1"></i>Editar</button>
+                  }
+                </div>
+                <div class="p-4">
+                  @if (perfilGuardado) {
+                    <div class="alert-success-custom mb-3"><i class="bi bi-check-circle-fill me-2"></i>¡Perfil actualizado!</div>
+                  }
+                  <div class="perfil-avatar-wrap mb-4">
+                    @if (perfil?.foto) {
+                      <img [src]="perfil!.foto" class="perfil-avatar-img" alt="foto">
+                    } @else {
+                      <div class="perfil-avatar-initials">{{ (perfil?.nombre || 'U')[0].toUpperCase() }}</div>
+                    }
+                    <div>
+                      <div class="perfil-nombre">{{ perfil?.nombre }}</div>
+                      <div class="perfil-email">{{ perfil?.email }}</div>
+                    </div>
+                  </div>
+                  @if (!editandoPerfil) {
+                    <div class="info-row"><span>Nombre</span><strong>{{ perfil?.nombre }}</strong></div>
+                    <div class="info-row"><span>Email</span><strong>{{ perfil?.email }}</strong></div>
+                    <div class="info-row"><span>Registro</span><strong>{{ perfil?.fechaRegistro }}</strong></div>
+                    <div class="info-row"><span>Proveedor</span><strong>{{ perfil?.proveedor }}</strong></div>
+                    <div class="info-row"><span>Nivel</span><strong [style.color]="nivelCatador.color">{{ nivelCatador.icono }} {{ nivelCatador.nivel }}</strong></div>
+                  } @else {
+                    <div class="mb-3">
+                      <label class="form-label">Nombre</label>
+                      <input type="text" class="form-control" [(ngModel)]="nombreEdit" placeholder="Tu nombre">
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">URL de foto de perfil</label>
+                      <input type="url" class="form-control" [(ngModel)]="fotoEdit" placeholder="https://...">
+                      <small class="text-muted">Pega la URL de una imagen tuya</small>
+                    </div>
+                    <div class="d-flex gap-3 mt-4">
+                      <button class="btn-cafe flex-fill" (click)="guardarPerfil()" [disabled]="guardandoPerfil">
+                        @if (guardandoPerfil) { <span class="spinner-border spinner-border-sm me-2"></span> }
+                        <i class="bi bi-save me-1"></i>Guardar cambios
+                      </button>
+                      <button class="btn-cafe-outline-dark" (click)="editandoPerfil=false">Cancelar</button>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      }
+
+    }
+  </div>
+</div>
+
+<!-- MODAL PRODUCTO -->
+@if (mostrarFormProducto) {
+  <div class="modal-overlay" (click)="cerrarForm()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <div class="modal-top">
+        <h5>{{ editandoProducto ? 'Editar producto' : 'Nuevo producto' }}</h5>
+        <button class="modal-close" (click)="cerrarForm()">✕</button>
+      </div>
+      <div class="modal-body-inner">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Nombre *</label>
+            <input type="text" class="form-control" [(ngModel)]="nuevoProducto.nombre" placeholder="Ej: Geisha Etíope">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Categoría *</label>
+            <select class="form-select" [(ngModel)]="nuevoProducto.categoria">
+              @for (cat of categorias; track cat) { <option [value]="cat">{{ cat }}</option> }
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Descripción *</label>
+            <textarea class="form-control" rows="2" [(ngModel)]="nuevoProducto.descripcion"></textarea>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Precio (S/) *</label>
+            <input type="number" class="form-control" [(ngModel)]="nuevoProducto.precio">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Precio anterior</label>
+            <input type="number" class="form-control" [(ngModel)]="nuevoProducto.precioBefore">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Badge</label>
+            <input type="text" class="form-control" [(ngModel)]="nuevoProducto.badge" placeholder="Ej: Nuevo">
+          </div>
+          <div class="col-12">
+            <label class="form-label">URL de imagen *</label>
+            <input type="url" class="form-control" [(ngModel)]="nuevoProducto.imagen" placeholder="https://...">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Origen</label>
+            <input type="text" class="form-control" [(ngModel)]="nuevoProducto.origen" placeholder="Ej: Cajamarca, Perú">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Proceso</label>
+            <input type="text" class="form-control" [(ngModel)]="nuevoProducto.proceso" placeholder="Ej: Natural">
+          </div>
+          <div class="col-12">
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" [(ngModel)]="nuevoProducto.disponible" id="disp">
+              <label class="form-check-label" for="disp">Producto disponible</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-cafe flex-fill" (click)="guardarProducto()" [disabled]="guardandoProducto">
+          @if (guardandoProducto) { <span class="spinner-border spinner-border-sm me-2"></span> }
+          <i class="bi bi-save me-1"></i>{{ editandoProducto ? 'Guardar cambios' : 'Crear producto' }}
+        </button>
+        <button class="btn-cafe-outline-dark" (click)="cerrarForm()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+}

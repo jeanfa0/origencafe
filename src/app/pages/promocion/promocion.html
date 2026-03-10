@@ -1,0 +1,470 @@
+<app-navbar />
+
+<!-- ═══════════════════════════════════════════
+     HERO SECTION
+═══════════════════════════════════════════ -->
+<section class="promo-hero">
+  <div class="promo-hero-grain"></div>
+  <div class="container">
+    <div class="row align-items-center g-5 py-5">
+      <div class="col-lg-6">
+        <div class="promo-eyebrow">
+          <span class="eyebrow-dot"></span> Specialty Coffee · Lima, Perú
+        </div>
+        <h1 class="promo-hero-title">
+          ¿Cansado de café<br>
+          que sabe a <span class="title-strike">nada</span>?
+        </h1>
+        <p class="promo-hero-desc">
+          Descubre granos de especialidad tostados el mismo día de tu pedido.
+          Del productor directo a tu taza — sabor real, sin mentiras.
+        </p>
+        @if (tieneVip()) {
+        <div class="vip-hero-banner mb-4">
+          <i class="bi bi-star-fill me-2"></i>
+          <strong>¡Eres VIP!</strong> Tu 20% de descuento está aplicado hasta el {{ perfil?.vipExpira }}
+        </div>
+        }
+        <div class="d-flex gap-3 flex-wrap">
+          <a (click)="scrollTo('productos')" class="btn-hero-promo" style="cursor:pointer"> Ver productos <i
+              class="bi bi-arrow-down ms-2"></i>
+          </a>
+          <a routerLink="/registro" class="btn-hero-ghost-promo">
+            6 meses VIP gratis →
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="promo-hero-img-wrap">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700&q=85" alt="Café OrigenCafé"
+            class="promo-hero-img">
+          <div class="promo-hero-badge">
+            <span class="badge-num">SCA</span>
+            <span class="badge-score">85+</span>
+            <span class="badge-lbl">Puntuación</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PAIN POINTS
+═══════════════════════════════════════════ -->
+<section class="pain-section py-5">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-label">¿Te suena familiar?</span>
+      <h2 class="section-title">El problema con el café<br>que consumes hoy</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="pain-card">
+          <div class="pain-icon">😤</div>
+          <h4 class="pain-titulo">Café quemado y amargo</h4>
+          <p class="pain-desc">El 90% del café comercial se tuesta en exceso para esconder defectos. Lo que sientes es
+            amargura, no sabor.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="pain-card">
+          <div class="pain-icon">📦</div>
+          <h4 class="pain-titulo">Meses en el almacén</h4>
+          <p class="pain-desc">El café que compras en supermercados puede tener 6 a 12 meses de antigüedad. Los aromas
+            ya se fueron hace mucho.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="pain-card">
+          <div class="pain-icon">🌫️</div>
+          <h4 class="pain-titulo">Sin origen ni trazabilidad</h4>
+          <p class="pain-desc">¿De dónde viene tu café? Nadie lo sabe. Mezclas anónimas de distintos países sin ningún
+            control de calidad.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     LA SOLUCIÓN
+═══════════════════════════════════════════ -->
+<section class="solucion-section">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="solucion-img-wrap">
+          <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&q=85" alt="Solución OrigenCafé"
+            class="solucion-img">
+          <div class="solucion-float">
+            <i class="bi bi-patch-check-fill"></i>
+            Tostado hoy para ti
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <span class="section-label">La solución</span>
+        <h2 class="section-title">OrigenCafé: café honesto,<br>fresco y trazable.</h2>
+        <p class="solucion-desc">
+          Trabajamos directamente con productores peruanos, colombianos y etíopes.
+          Cada lote se tuesta el mismo día de tu pedido y llega sellado al vacío
+          con toda la información del origen, el productor y el perfil de sabor.
+        </p>
+        <div class="solucion-checks">
+          <div class="solucion-check"><i class="bi bi-check-circle-fill"></i> Tostado el mismo día del pedido</div>
+          <div class="solucion-check"><i class="bi bi-check-circle-fill"></i> Origen 100% trazable con código de lote
+          </div>
+          <div class="solucion-check"><i class="bi bi-check-circle-fill"></i> Directo del productor, sin intermediarios
+          </div>
+          <div class="solucion-check"><i class="bi bi-check-circle-fill"></i> Sellado al vacío con válvula
+            desgasificadora</div>
+          <div class="solucion-check"><i class="bi bi-check-circle-fill"></i> Notas de cata incluidas en cada bolsa
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FEATURES / SPECS
+═══════════════════════════════════════════ -->
+<section class="features-section py-5">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-label">Por qué somos diferentes</span>
+      <h2 class="section-title">Lo que hace único<br>a OrigenCafé</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon-wrap"><i class="bi bi-cup-hot"></i></div>
+          <h5 class="feature-titulo">100% Arábica</h5>
+          <p class="feature-desc">Solo trabajamos con granos arábica de altura, con puntuación SCA superior a 85 puntos.
+          </p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon-wrap"><i class="bi bi-fire"></i></div>
+          <h5 class="feature-titulo">Tostado artesanal</h5>
+          <p class="feature-desc">Cada lote tostado a mano en nuestra planta. Perfiles de sabor únicos controlados con
+            precisión.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon-wrap"><i class="bi bi-geo-alt"></i></div>
+          <h5 class="feature-titulo">Origen trazable</h5>
+          <p class="feature-desc">Conoces el nombre del productor, la finca, la región y el proceso de cada bolsa que
+            compras.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon-wrap"><i class="bi bi-truck"></i></div>
+          <h5 class="feature-titulo">Delivery express</h5>
+          <p class="feature-desc">Envíos en Lima en 24 horas. Tu café llega fresco, sellado al vacío, listo para
+            preparar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PRODUCTOS (PRICING)
+═══════════════════════════════════════════ -->
+<section class="productos-section py-5" id="productos">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-label">Nuestros productos</span>
+      <h2 class="section-title">Elige tu café favorito</h2>
+      @if (tieneVip()) {
+      <div class="vip-banner mt-3">
+        <i class="bi bi-star-fill me-2"></i>
+        <strong>¡Eres VIP!</strong> Tienes 20% de descuento aplicado en todos los productos
+      </div>
+      } @else {
+      <p class="section-subtitle mx-auto">
+        Regístrate y obtén <strong>6 meses VIP gratis</strong> con 20% OFF en todo
+      </p>
+      }
+    </div>
+
+    @if (productos$ | async; as productos) {
+    @if (productos.length === 0) {
+    <div class="text-center py-5">
+      <div style="font-size:4rem">☕</div>
+      <h3 class="mt-3">Configurando catálogo...</h3>
+      <p class="text-muted">Vuelve pronto, estamos agregando productos.</p>
+    </div>
+    } @else {
+    <div class="row g-4">
+      @for (p of productos; track p.id) {
+      @if (p.disponible) {
+      <div class="col-sm-6 col-lg-4">
+        <div class="producto-card cafe-card h-100">
+          <div class="producto-img-wrapper">
+            <img [src]="p.imagen" [alt]="p.nombre" class="producto-img"
+              onerror="this.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80'">
+            @if (p.badge) {
+            <span class="producto-badge" [class.badge-descuento]="p.badge.includes('%')">{{ p.badge }}</span>
+            }
+            @if (tieneVip()) {
+            <span class="producto-badge-vip">⭐ VIP -20%</span>
+            }
+            <span class="producto-categoria-tag">{{ p.categoria }}</span>
+          </div>
+          <div class="p-4 d-flex flex-column h-100">
+            @if (p.origen) {
+            <div class="producto-origen mb-1"><i class="bi bi-geo-alt-fill me-1"></i>{{ p.origen }}</div>
+            }
+            <h3 class="producto-nombre">{{ p.nombre }}</h3>
+            <p class="producto-desc mb-2">{{ p.descripcion }}</p>
+            @if (p.notas && p.notas.length > 0) {
+            <div class="producto-notas mb-3">
+              @for (nota of p.notas; track nota) {
+              <span class="nota-tag">{{ nota }}</span>
+              }
+            </div>
+            }
+            <div class="d-flex align-items-center justify-content-between mt-auto">
+              <div class="precio-wrapper">
+                @if (tieneVip()) {
+                <span class="precio-before">S/ {{ p.precio }}</span>
+                <span class="precio-actual vip-price">S/ {{ precioFinal(p.precio) }}</span>
+                } @else {
+                @if (p.precioBefore) {
+                <span class="precio-before">S/ {{ p.precioBefore }}</span>
+                }
+                <span class="precio-actual">S/ {{ p.precio }}</span>
+                }
+              </div>
+              <button class="btn-agregar" (click)="agregarAlCarrito(p)"
+                [class.btn-agregado]="productoAgregado === p.id">
+                @if (productoAgregado === p.id) {
+                <i class="bi bi-check-lg me-1"></i>¡Agregado!
+                } @else {
+                <i class="bi bi-bag-plus me-1"></i>Agregar
+                }
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+      }
+    </div>
+    }
+    } @else {
+    <div class="text-center py-5">
+      <div class="spinner-border text-warning" role="status"></div>
+      <p class="mt-3 text-muted">Cargando productos...</p>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SOCIAL PROOF
+═══════════════════════════════════════════ -->
+<section class="social-proof-section py-5">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-label">Lo que dicen nuestros clientes</span>
+      <h2 class="section-title">Miles ya cambiaron<br>su café</h2>
+    </div>
+    <div class="row g-4 mb-5">
+      <div class="col-md-6 col-lg-3">
+        <div class="testi-card">
+          <div class="testi-stars mb-3">★★★★★</div>
+          <p class="testi-texto">"Cambió completamente mi perspectiva del café. El Geisha etíope es una experiencia
+            sensorial única."</p>
+          <div class="testi-autor">
+            <div class="testi-avatar">M</div>
+            <div><strong>María G.</strong><small>Chef Ejecutiva</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="testi-card">
+          <div class="testi-stars mb-3">★★★★★</div>
+          <p class="testi-texto">"La calidad es brutal. Cada lote llega con sus notas de cata y el perfil de tueste. Muy
+            serio el trabajo."</p>
+          <div class="testi-autor">
+            <div class="testi-avatar">C</div>
+            <div><strong>Carlos R.</strong><small>Barista Profesional</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="testi-card">
+          <div class="testi-stars mb-3">★★★★★</div>
+          <p class="testi-texto">"La suscripción VIP es lo mejor. Cada semana llega una sorpresa. Ya no puedo tomar café
+            de otra marca."</p>
+          <div class="testi-autor">
+            <div class="testi-avatar">L</div>
+            <div><strong>Lucía P.</strong><small>Emprendedora</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="testi-card">
+          <div class="testi-stars mb-3">★★★★★</div>
+          <p class="testi-texto">"El Cold Brew concentrate me salvó las madrugadas. Excelente relación calidad-precio en
+            Lima."</p>
+          <div class="testi-autor">
+            <div class="testi-avatar">D</div>
+            <div><strong>Diego M.</strong><small>Ingeniero de Software</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Números -->
+    <div class="social-nums">
+      <div class="social-num"><span class="sn-value">3,000+</span><span class="sn-lbl">Clientes felices</span></div>
+      <div class="social-num-sep"></div>
+      <div class="social-num"><span class="sn-value">4.9 ★</span><span class="sn-lbl">Rating promedio</span></div>
+      <div class="social-num-sep"></div>
+      <div class="social-num"><span class="sn-value">12+</span><span class="sn-lbl">Orígenes disponibles</span></div>
+      <div class="social-num-sep"></div>
+      <div class="social-num"><span class="sn-value">SCA 85+</span><span class="sn-lbl">Puntuación mínima</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     LEAD CAPTURE
+═══════════════════════════════════════════ -->
+<section class="lead-section py-5">
+  <div class="container py-3">
+    <div class="lead-card">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <h2 class="lead-title">¿Tienes dudas?<br>Te contactamos gratis.</h2>
+          <p class="lead-desc">Déjanos tu nombre y correo y un especialista te responde en menos de 24 horas. Sin spam,
+            sin compromiso.</p>
+        </div>
+        <div class="col-lg-6">
+          <div class="lead-form">
+            <input type="text" class="lead-input" [(ngModel)]="leadNombre" placeholder="Tu nombre">
+            <input type="email" class="lead-input" [(ngModel)]="leadEmail" placeholder="Tu correo electrónico">
+            <textarea class="lead-input lead-textarea" [(ngModel)]="leadMensaje"
+              placeholder="¿En qué te podemos ayudar? (opcional)" rows="3"></textarea>
+            <button class="btn-lead" (click)="enviarLead()" [disabled]="enviandoLead">
+              @if (enviandoLead) {
+              <span class="spinner-border spinner-border-sm me-2"></span>Enviando...
+              } @else if (leadEnviado) {
+              <i class="bi bi-check-lg me-2"></i>¡Mensaje enviado!
+              } @else {
+              <i class="bi bi-send me-2"></i>Quiero que me contacten
+              }
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PRICING / VIP
+═══════════════════════════════════════════ -->
+<section class="pricing-section py-5">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-label">Planes</span>
+      <h2 class="section-title">Simple y transparente</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-5">
+        <div class="pricing-card">
+          <div class="pricing-plan-name">Plan Libre</div>
+          <div class="pricing-price">Gratis</div>
+          <p class="pricing-desc">Compra productos sin suscripción, al precio regular.</p>
+          <ul class="pricing-lista">
+            <li><i class="bi bi-check2"></i> Acceso a todos los productos</li>
+            <li><i class="bi bi-check2"></i> Carrito de compras</li>
+            <li><i class="bi bi-check2"></i> Historial de pedidos</li>
+            <li class="text-muted"><i class="bi bi-x"></i> Sin descuento VIP</li>
+            <li class="text-muted"><i class="bi bi-x"></i> Sin envío prioritario</li>
+          </ul>
+          <a routerLink="/registro" class="pricing-btn-ghost">Registrarme gratis</a>
+        </div>
+      </div>
+      <div class="col-md-5">
+        <div class="pricing-card pricing-card-vip">
+          <div class="pricing-popular">⭐ MÁS POPULAR</div>
+          <div class="pricing-plan-name">Plan VIP</div>
+          <div class="pricing-price">
+            <span class="pricing-gratis">6 meses GRATIS</span>
+            <small>luego S/ 49/mes</small>
+          </div>
+          <p class="pricing-desc">El plan para los que en serio aman el café.</p>
+          <ul class="pricing-lista">
+            <li><i class="bi bi-check2"></i> Todo lo del Plan Libre</li>
+            <li><i class="bi bi-check2"></i> <strong>20% OFF en todos los productos</strong></li>
+            <li><i class="bi bi-check2"></i> Envío prioritario siempre</li>
+            <li><i class="bi bi-check2"></i> Acceso anticipado a nuevos lotes</li>
+            <li><i class="bi bi-check2"></i> Notas de cata exclusivas</li>
+          </ul>
+          <a routerLink="/registro" class="pricing-btn-vip">Empezar 6 meses gratis</a>
+          <small class="d-block text-center mt-2" style="color:rgba(245,237,224,0.5)">Sin tarjeta · Cancela cuando
+            quieras</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FAQ
+═══════════════════════════════════════════ -->
+<section class="faq-section py-5">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-label">Preguntas frecuentes</span>
+      <h2 class="section-title">Todo lo que necesitas<br>saber</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="faq-item">
+          <div class="faq-pregunta">¿Qué es el café de especialidad?</div>
+          <div class="faq-respuesta">Es café con puntuación SCA superior a 80 puntos. Se distingue por su origen
+            trazable, proceso controlado y sabores complejos. Es el 5% mejor del café producido en el mundo.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-pregunta">¿Qué tan fresco llega el café?</div>
+          <div class="faq-respuesta">Tostamos tu pedido el mismo día que lo realizas. En Lima, el delivery llega en 24
+            horas. Para provincias, entre 48 y 72 horas. Siempre sellado al vacío.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-pregunta">¿Cómo funciona el VIP gratuito?</div>
+          <div class="faq-respuesta">Al registrarte, activamos automáticamente 2 meses de Plan VIP gratis. Obtienes 20%
+            de descuento en todo sin necesidad de tarjeta de crédito. Al vencer los 2 meses, puedes continuar por S/
+            49/mes.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-pregunta">¿Hacen envíos fuera de Lima?</div>
+          <div class="faq-respuesta">Sí, enviamos a todo el Perú vía courier. El costo y tiempo de envío varía según la
+            ciudad. Consulta por nuestros canales de atención para tarifas específicas.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-pregunta">¿Puedo cancelar el VIP cuando quiera?</div>
+          <div class="faq-respuesta">Absolutamente. Sin permanencia, sin penalidades. Puedes cancelar en cualquier
+            momento desde tu dashboard o escribiéndonos directamente.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-pregunta">¿Qué molienda me recomiendan?</div>
+          <div class="faq-respuesta">Depende de tu método de preparación. En cada pedido incluimos una guía de molienda
+            recomendada según el producto. También puedes pedirnos el café ya molido al gramo exacto que necesitas.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-footer />

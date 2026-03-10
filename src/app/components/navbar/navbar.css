@@ -1,0 +1,125 @@
+.navbar-cafe {
+  background: rgba(26, 15, 10, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(232,169,77,0.15);
+  padding: 14px 0;
+}
+
+.brand-logo{
+  height: 42px;
+  width: auto;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+/* efecto elegante al pasar el mouse */
+.brand-logo:hover{
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 6px rgba(255,180,90,0.4));
+}
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #f5ede0;
+  letter-spacing: -0.3px;
+}
+
+.brand-accent { color: #e8a94d; }
+
+.nav-link {
+  color: rgba(245,237,224,0.75) !important;
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.3px;
+  padding: 8px 14px !important;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+.nav-link:hover, .nav-link.active {
+  color: #e8a94d !important;
+  background: rgba(232,169,77,0.1);
+}
+
+.carrito-btn {
+  color: #f5ede0;
+  transition: color 0.25s;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+}
+.carrito-btn:hover { color: #e8a94d; }
+
+.carrito-badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  background: #e8a94d;
+  color: #1a0f0a;
+  font-size: 0.65rem;
+  font-weight: 800;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-cafe-outline {
+  color: #e8a94d;
+  border: 1.5px solid #e8a94d;
+  background: transparent;
+  border-radius: 50px;
+  padding: 7px 22px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-cafe-outline:hover {
+  background: #e8a94d;
+  color: #1a0f0a;
+}
+
+.btn-user {
+  background: rgba(232,169,77,0.12);
+  color: #e8a94d;
+  border: 1.5px solid rgba(232,169,77,0.3);
+  border-radius: 50px;
+  padding: 7px 18px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+.btn-user:hover {
+  background: rgba(232,169,77,0.2);
+}
+
+.dropdown-menu {
+  border: 1px solid rgba(26,15,10,0.1);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(26,15,10,0.15);
+  padding: 8px;
+}
+.dropdown-item {
+  border-radius: 8px;
+  font-size: 0.9rem;
+  padding: 8px 14px;
+}
+.dropdown-item:hover { background: #f5ede0; }
+
+.navbar-toggler:focus { box-shadow: none; }
+
+/* Mobile */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: rgba(26,15,10,0.98);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+    border: 1px solid rgba(232,169,77,0.15);
+  }
+  .d-flex { flex-direction: row; flex-wrap: wrap; gap: 12px !important; padding-top: 12px; border-top: 1px solid rgba(232,169,77,0.1); }
+}

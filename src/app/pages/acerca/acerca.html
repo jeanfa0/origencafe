@@ -1,0 +1,197 @@
+<app-navbar />
+
+<!-- HERO -->
+<section class="acerca-hero">
+  <div class="acerca-hero-grain"></div>
+  <div class="container text-center py-5">
+    <span class="section-label">Nuestra historia</span>
+    <h1 class="acerca-hero-title">Somos los obsesionados<br>con el café peruano.</h1>
+    <p class="acerca-hero-sub mx-auto">
+      Nacimos en 2019 con una misión clara: llevar café de especialidad peruano al mundo,
+      sin intermediarios, con total transparencia y respeto por el productor.
+    </p>
+    <div class="acerca-hero-stats">
+      <div class="hs"><span class="hs-num">2019</span><span class="hs-lbl">Fundados</span></div>
+      <div class="hs-sep"></div>
+      <div class="hs"><span class="hs-num">18</span><span class="hs-lbl">Fincas aliadas</span></div>
+      <div class="hs-sep"></div>
+      <div class="hs"><span class="hs-num">3K+</span><span class="hs-lbl">Clientes</span></div>
+      <div class="hs-sep"></div>
+      <div class="hs"><span class="hs-num">8</span><span class="hs-lbl">Regiones del Perú</span></div>
+      <div class="hs-sep"></div>
+      <div class="hs"><span class="hs-num">SCA 85+</span><span class="hs-lbl">Puntuación mínima</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISIÓN / VISIÓN -->
+<section class="mision-section py-5">
+  <div class="container py-3">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="acerca-img-wrap">
+          <img src="https://i.ibb.co/3967x42r/Chat-GPT-Image-10-mar-2026-12-06-23-p-m.png" alt="Nuestro proceso" class="acerca-img">
+          <div class="acerca-img-badge">
+            <span>🏆</span>
+            <div>
+              <strong>Mejores Tostadores</strong>
+              <small>Nacional 2023</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <span class="section-label">Quiénes somos</span>
+        <h2 class="section-title mb-4">Café honesto,<br>personas reales.</h2>
+        <p class="acerca-texto mb-4">
+          OrigenCafé nació de la convicción de que el mejor café del mundo crece en Perú,
+          pero nadie lo sabía. Decidimos cambiar eso. Hoy trabajamos directamente con 18
+          familias productoras en 8 regiones, pagando precios justos y compartiendo sus
+          historias con cada bolsa que vendemos.
+        </p>
+        <div class="mv-block mb-4">
+          <div class="mv-icon">🎯</div>
+          <div>
+            <h3 class="mv-title">Misión</h3>
+            <p class="mv-text">Democratizar el acceso al café de especialidad conectando directamente a productores peruanos con consumidores que valoran la calidad y la ética.</p>
+          </div>
+        </div>
+        <div class="mv-block">
+          <div class="mv-icon">🚀</div>
+          <div>
+            <h3 class="mv-title">Visión</h3>
+            <p class="mv-text">Ser la marca referente de café de especialidad en Latinoamérica, reconocida por su impacto social positivo y la calidad excepcional de sus productos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso-section py-5">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-label">Cómo lo hacemos</span>
+      <h2 class="section-title">Del campo a tu taza<br>en 6 pasos</h2>
+    </div>
+    <div class="row g-4">
+      @for (p of proceso; track p.paso) {
+        <div class="col-md-6 col-lg-4">
+          <div class="proceso-card cafe-card p-4">
+            <div class="proceso-top">
+              <span class="proceso-num">{{ p.paso }}</span>
+              <span class="proceso-icono">{{ p.icono }}</span>
+            </div>
+            <h5 class="proceso-titulo">{{ p.titulo }}</h5>
+            <p class="proceso-desc">{{ p.desc }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="valores-section py-5">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-label">Lo que nos mueve</span>
+      <h2 class="section-title">Nuestros valores</h2>
+    </div>
+    <div class="row g-4">
+      @for (v of valores; track v.titulo) {
+        <div class="col-md-6 col-lg-3">
+          <div class="valor-card cafe-card p-4 text-center h-100">
+            <div class="valor-emoji mb-3">{{ v.icono }}</div>
+            <h4 class="valor-title">{{ v.titulo }}</h4>
+            <p class="valor-desc">{{ v.desc }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- HITOS / TIMELINE -->
+<section class="timeline-section py-5">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-label">Nuestra evolución</span>
+      <h2 class="section-title">5 años construyendo<br>algo especial</h2>
+    </div>
+    <div class="timeline">
+      @for (h of hitos; track h.anio; let i = $index) {
+        <div class="timeline-item" [class.timeline-right]="i % 2 !== 0">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content cafe-card p-4">
+            <span class="timeline-anio">{{ h.anio }}</span>
+            <h5 class="timeline-titulo">{{ h.titulo }}</h5>
+            <p class="timeline-desc">{{ h.desc }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="equipo-section py-5">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-label">Las personas detrás</span>
+      <h2 class="section-title">Nuestro equipo</h2>
+      <p class="section-subtitle mx-auto">Fanáticos del café, comprometidos con la calidad y el impacto social.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      @for (m of equipo; track m.nombre) {
+        <div class="col-6 col-md-4 col-lg-4">
+          <div class="miembro-card cafe-card p-4">
+            <img [src]="m.img" [alt]="m.nombre" class="miembro-avatar">
+            <h5 class="miembro-nombre mt-3 mb-1">{{ m.nombre }}</h5>
+            <span class="miembro-rol">{{ m.rol }}</span>
+            <p class="miembro-bio mt-2">{{ m.bio }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICACIONES -->
+<section class="cert-section py-5">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-label">Avalados por</span>
+      <h2 class="section-title">Certificaciones<br>y reconocimientos</h2>
+    </div>
+    <div class="row g-4">
+      @for (c of certificaciones; track c.nombre) {
+        <div class="col-md-6 col-lg-4">
+          <div class="cert-card cafe-card p-4">
+            <div class="cert-icono">{{ c.icono }}</div>
+            <div>
+              <h6 class="cert-nombre">{{ c.nombre }}</h6>
+              <p class="cert-desc">{{ c.desc }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="acerca-cta">
+  <div class="acerca-cta-grain"></div>
+  <div class="container text-center py-5">
+    <h2 class="cta-title">¿Listo para probar<br>el mejor café del Perú?</h2>
+    <p class="cta-sub mx-auto">Únete a más de 3,000 personas que ya cambiaron su café.</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
+      <a routerLink="/promocion" class="btn-cta-acerca">Ver nuestro menú</a>
+      <a routerLink="/registro" class="btn-cta-ghost">6 meses VIP gratis →</a>
+    </div>
+  </div>
+</section>
+
+<app-footer />
